@@ -1,0 +1,8 @@
+glfw==2.11.1
+mujoco==4.2.0
+mujoco-core==4.2.0
+mujoco-studio==4.2.0
+mujoco-studio-wasm==4.2.0
+numpy==2.5.5
+PyOpenGL==4.0.0
+websockets==17.4
