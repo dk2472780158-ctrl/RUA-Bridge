@@ -13,3 +13,6 @@ Windows 保留两台外接相机，Mac 本地接从臂 USB。Windows 已部署 m
 - 设备识别和固定主机密钥在 field/，不含私钥。断线先核对同一局域网、Windows IP、Mac en0、控制板序列号和相机租用情况。禁止跳过 SSH 主机身份检查。Windows 端只认原两台外设的名称与 USB 型号，机位变更后需人工核对。
 - Windows 的相机程序由原 Capture.cs 改写，源文件见 bridge。若重建，保留相同目录，使用本机允许的 C# 编译方式和 Build.ps1 中列出的引用。未设置常驻服务。Python 3.12 依赖见 requirements-mac.txt，Node 环境按 pnpm-lock.yaml 安装。原 Windows 仿真依赖为 3.17，Mac 使用 MuJoCo 4.2.0。可运行 ../.venv/bin/python sim/experiment.py 与 ../.venv/bin/python sim/reach.py --test 做离线测试。
 - node verify.mjs 只检查旧 Windows 样本。node bridge/validate.mjs 检查 Mac 采样。../.venv/bin/python bridge/audit.py 核对标定汇总。现场文件和许可尚未明确的软夹爪网格只留本地，禁止直接公开。
+
+## 关节方向实验
+打开 [关节方向实验](关节方向实验.html) 看同一仿真起点的两种方向假设。复算命令为 ../.venv/bin/python sim/compare_mapping.py，使用已保存的初次只读快照。全程无需串口或网络。
