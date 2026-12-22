@@ -1,0 +1,1 @@
+{"name":"so101-rua-bridge","version":"0.1.0","private":true,"type":"module","dependencies":{"hebbian-rua":"0.3.0"},"scripts":{"test":"node verify.mjs"}}

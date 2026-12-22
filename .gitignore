@@ -2,3 +2,10 @@
 __pycache__/
 .DS_Store
 MUJOCO_LOG.TXT
+
+.venv-so101/
+so101/field/
+so101/node_modules/
+so101/sim/trace.jsonl
+so101/sim/frames/
+so101/sim/model/soft-gripper-camera/
