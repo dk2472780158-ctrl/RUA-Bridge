@@ -23,6 +23,28 @@ def margins(ticks, axes):
     return result
 
 
+def compare_history(ticks, calibration, history):
+    """Compare actual readings only. Targets and stage labels are not joint angles."""
+    if history['calibration'] != 'so101-calibration-v1.json':
+        raise ValueError('标定文件不匹配')
+    expected = [(a['id'], a['name']) for a in calibration['joints']]
+    stages = {}
+    for stage in history['stages']:
+        name = stage['stage']
+        joints = stage['joints']
+        if name in stages or [(j['id'], j['joint']) for j in joints] != expected:
+            raise ValueError('历史记录重复或关节顺序错误')
+        actual = [j['actual'] for j in joints]
+        margins(actual, calibration['joints'])
+        stages[name] = dict(actual=actual,
+            tracking_error_ticks=[j['actual']-j['target'] for j in joints])
+    rest = stages['safe_rest']['actual']
+    delta = [x-y for x,y in zip(ticks,rest,strict=True)]
+    return dict(stages=stages, delta_from_rest_ticks=delta,
+                encoder_delta_deg=[round(x*360/calibration['ticks_per_rev'],2) for x in delta],
+                verified_model_angles=False)
+
+
 def check(folder):
     obs = json.loads((folder/'observation.json').read_text())
     if obs['model'] != 777 or obs['motion_command_sent'] is not False:
@@ -44,6 +66,10 @@ def check(folder):
     result = dict(session=folder.name, sample_ms=obs['end_ms'], axes=axes,
                   windows_gap_ms=obs['windows_sample_gap_ms'], objects=objects,
                   blockers=blocked, motion_allowed=False, units='ticks and pixels')
+    previous = FIELD/'m1-observations'/'m1-3-standup-test.json'
+    if previous.is_file():
+        result['history'] = compare_history(obs['raw_ticks'], calibration,
+                                             json.loads(previous.read_text(encoding='utf-8-sig')))
     (folder/'readiness.json').write_text(json.dumps(result, indent=2))
     pen = ImageDraw.Draw(frame)
     for key, obj in objects.items():
@@ -77,6 +103,9 @@ def show(folder, report):
         note = f'越界 {-diff} 格' if diff < 0 else f'余量 {diff} 格'
         line(f"ID {a['id']}    {name}    {a['ticks']}      软件范围 {a['low']} – {a['high']}      {note}",
              '#ad3615' if diff < 0 else '#183248', 15)
+    if 'history' in report:
+        delta = report['history']['delta_from_rest_ticks']
+        line('相对历史收臂实测值（格）   '+'   '.join(f'{x:+d}' for x in delta), size=14)
     line('待核对关节零位、方向和相机到基座的坐标变换。', size=14)
     root.mainloop()
 

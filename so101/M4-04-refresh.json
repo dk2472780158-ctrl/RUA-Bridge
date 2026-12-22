@@ -1,0 +1,171 @@
+{
+  "previous": "1797958175965814000",
+  "current": "1797958502956411000",
+  "center_shift_px": {
+    "red": [
+      0.0,
+      0.0
+    ],
+    "blue": [
+      0.0,
+      0.0
+    ],
+    "green": [
+      0.0,
+      0.0
+    ],
+    "tray": [
+      -62.625,
+      15.5
+    ]
+  },
+  "tray_xy_span_px": [
+    6.75,
+    21.0
+  ],
+  "estimated_tray_xy_mm": [
+    286.1753514349788,
+    2.637018320696647
+  ],
+  "base_calibrated": false,
+  "motion_allowed": false,
+  "assumptions": "Same old red anchor and rim height as M4-02. Axis-aligned tray.",
+  "trials": [
+    {
+      "width_mm": 90,
+      "policy": "previous",
+      "drop_m": [
+        0.26558,
+        -0.0004
+      ],
+      "gap_mm": 47.105351434978786,
+      "closest": {
+        "min_mm": 22.982,
+        "time_s": 6.19,
+        "phase": "盒上",
+        "finger": "fixed_finger",
+        "wall": "x-1"
+      },
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.49,
+      "held_peak_mm": 78.1,
+      "stable_s": 0.745,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 5.72
+    },
+    {
+      "width_mm": 90,
+      "policy": "updated",
+      "drop_m": [
+        0.2831753514349788,
+        0.002637018320696647
+      ],
+      "gap_mm": 47.105351434978786,
+      "closest": {
+        "min_mm": 26.348,
+        "time_s": 6.005,
+        "phase": "转运",
+        "finger": "fixed_finger",
+        "wall": "x-1"
+      },
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.49,
+      "held_peak_mm": 82.56,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 10.18
+    },
+    {
+      "width_mm": 110,
+      "policy": "previous",
+      "drop_m": [
+        0.26558,
+        -0.0004
+      ],
+      "gap_mm": 37.105351434978786,
+      "closest": {
+        "min_mm": 19.91,
+        "time_s": 2.865,
+        "phase": "夹紧",
+        "finger": "moving_finger",
+        "wall": "x-1"
+      },
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.49,
+      "held_peak_mm": 78.1,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 6.58
+    },
+    {
+      "width_mm": 110,
+      "policy": "updated",
+      "drop_m": [
+        0.2831753514349788,
+        0.002637018320696647
+      ],
+      "gap_mm": 37.105351434978786,
+      "closest": {
+        "min_mm": 19.91,
+        "time_s": 2.865,
+        "phase": "夹紧",
+        "finger": "moving_finger",
+        "wall": "x-1"
+      },
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.49,
+      "held_peak_mm": 82.56,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 13.58
+    }
+  ]
+}
