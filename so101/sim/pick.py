@@ -58,20 +58,26 @@ def run(*args,**kwargs):
         try: next(steps)
         except StopIteration as end: return end.value
 
-def rollout(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
+def rollout(b,target,when=None,mode='E',close=None,offset_mm=(0,0),*,interrupt=None):
     """Yield only after MuJoCo advances. Pausing here preserves all dynamic state."""
     if target not in COLORS or mode not in ('A','B','C','E'):
         raise ValueError('未知实验条件')
     m=b.m
     d=b.reset()
     # Perturb only the initial condition. Planner still sees the nominal layout.
-    adr=m.jnt_qposadr[m.body(target+'_block').jntadr[0]]
+    initial=target
+    if interrupt is not None:
+        if when is not None or target=='red': raise ValueError('invalid late switch')
+        initial='red'
+    adr=m.jnt_qposadr[m.body(initial+'_block').jntadr[0]]
     d.qpos[adr:adr+2]+=np.asarray(offset_mm)*.001
     mj.mj_forward(m,d)
     dt=b.dt
     goal=target if when is None or mode!='A' else 'red'
     if close is None: close=round(.225+24*(m.geom(target).size[0]-.015),6)
     plan=waypoints(b,goal,close)
+    if interrupt is not None:
+        plan=waypoints(b,'red',close)[:8]
     start=d.ctrl.copy()
     v=np.zeros(6)
     coeff=(0,0,0)
@@ -152,8 +158,12 @@ def rollout(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
                 for k in others)
             ticks=ticks+1 if ok else 0
             frames.append((d.time,name,d.qpos.copy(),len(contacts),z,ticks*dt))
+            if interrupt is not None:
+                interrupt.observe(d,name)
             yield frames[-1]
         start=ref.copy()
+        if interrupt is not None and idx==7:
+            plan.extend(interrupt.decide(b,goal,close))
     result=dict(offset_mm=offset_mm,target=target,mode=mode if when is not None else 'direct',switch_s=when,
                 close=close,duration_s=round(d.time,3),dual_lift_s=round(best*dt,3),
                 held_peak_mm=round(peak*1000,2),stable_s=round(ticks*dt,3),
@@ -163,6 +173,8 @@ def rollout(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
         result.update(finger_wall_phases=sorted(finger_wall),transfer_wall_touch=wall_touch,
                       transfer_aabb_gap_mm=None if rim_gap is None else round(1000*rim_gap,2))
         result['success']=result['success'] and not wall_touch and not finger_wall
+    if interrupt is not None:
+        interrupt.score(result)
     return result,frames
 
 if __name__=='__main__':
