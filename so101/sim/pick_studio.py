@@ -29,6 +29,7 @@ class Studio:
         layout.pack(fill='x',pady=(0,6))
         for label,angle in [('原布局',None),('正前方 · 垂直',0),('正前方 · 前倾 14°',.25)]:
             button(layout,label,lambda a=angle:self.change(a)).pack(side='left',padx=(0,5))
+        button(layout,'2 / 3 cm',self.swap_gap).pack(side='left')
         button(layout,'查看历史照片',self.photo_view).pack(side='right')
         self.caption=text(left,'',14,GOLD,True)
         self.caption.pack(fill='x',pady=(0,6))
@@ -72,9 +73,17 @@ class Studio:
             window.pic=ImageTk.PhotoImage(im)
         tk.Label(window,image=window.pic).pack()
 
-    def change(self,angle):
+    def swap_gap(self):
+        if isinstance(self.b,Front):
+            self.change(self.b.tilt,self.b.gap_mm!=30)
+        else:
+            self.change(.25,True)
+
+    def change(self,angle,use_gap=None):
+        if use_gap is None:
+            use_gap=not isinstance(self.b,Front) or self.b.gap_mm==30
         self.stop()
-        new=Bench() if angle is None else Front(angle)
+        new=Bench() if angle is None else Front(angle,use_gap=use_gap)
         self.renderer.close()
         self.b=new
         self.d=new.reset()
@@ -86,7 +95,7 @@ class Studio:
         self.current=(title,args)
         caption='原布局  /  侧前方放盒'
         if isinstance(self.b,Front):
-            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  红块中心 17 cm，盒近边 21 cm，假设共线'
+            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+f'  ·  红块中心 17 cm，净空 {self.b.gap_mm/10:g} cm，盒近边推算 {self.b.gap_mm/10+19:g} cm'
         self.caption.config(text=caption)
         self.stop()
         r,self.frames=run(self.b,*args)

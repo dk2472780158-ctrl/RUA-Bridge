@@ -33,10 +33,15 @@ def resize_tray(tree):
         geom(f'y{i}',(x-2*w,w,h),(0,i*(y-w),h))
 
 class Front(Bench):
-    def __init__(self,tilt=.25,folder=WORK):
+    def __init__(self,tilt=.25,folder=WORK,use_gap=True):
         super().__init__(folder)
         tree=ET.parse(folder/'场景-05.xml')
-        for key,(x,y) in XY_MM.items():
+        self.xy=dict(XY_MM)
+        if use_gap:
+            near=cx+edge/2+TRAY['red_to_near_wall_gap_mm']
+            self.xy['white_tray']=(near+5*TRAY['reported']['width'],0)
+        self.gap_mm=self.xy['white_tray'][0]-5*TRAY['reported']['width']-cx-edge/2
+        for key,(x,y) in self.xy.items():
             node=tree.find(f".//body[@name='{key}']")
             height=0 if key=='white_tray' else TRAY['approx_cube_edge_mm']/2000
             if height:
@@ -76,5 +81,5 @@ if __name__=='__main__':
             r['tilt_rad']=tilt
             rows.append(r)
         print(round(math.degrees(tilt),1),sum(r['success'] for r in rows[-9:]),'of 9')
-    report=dict(calibrated=False,tray=TRAY,xy_mm=XY_MM,scene=b.digest,mujoco=mj.__version__,dt=b.dt,rows=rows)
-    (b.folder.parent/'M2-05-near-edge.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    report=dict(calibrated=False,tray=TRAY,xy_mm=b.xy,scene=b.digest,mujoco=mj.__version__,dt=b.dt,rows=rows)
+    (b.folder.parent/'M2-05-gap.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
