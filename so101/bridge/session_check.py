@@ -10,7 +10,7 @@ from torque_status import status
 from real_check import check
 
 
-def capture():
+def capture(seconds=6, require_disabled=False):
     base=Path(__file__).resolve().parent
     for script in ('audit.py','reference_check.py'):
         subprocess.run([sys.executable,str(base/script)],check=True)
@@ -33,6 +33,8 @@ def capture():
                        torque_enable=[status(port,i) for i in range(1,7)],
                        timing='Software timestamps, sequential serial reads, no hardware sync',
                        motion_command_sent=False)
+            if require_disabled and row['torque_enable'] != [0]*6:
+                raise RuntimeError('检测到力矩状态异常，已停止采集，没有改变电机状态')
             dest=frames/str(len(rows))
             dest.mkdir()
             for k,v in recent.items():
@@ -40,7 +42,7 @@ def capture():
             (dest/'observation.json').write_text(json.dumps(row,indent=2))
             rows.append(row)
             recent.clear()
-        receive(start(6),on_frame)
+        receive(start(seconds),on_frame)
     if not rows:
         raise RuntimeError('未获得相机配对，不能复用旧数据')
     best=min(range(len(rows)),key=lambda i:rows[i]['windows_sample_gap_ms'])
