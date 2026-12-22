@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from vision import FIELD, detect
 from wrist_check import measure
+from startup_state import classify
 
 NAMES = ('底座', '肩部', '肘部', '腕俯仰', '腕旋转', '夹爪')
 
@@ -66,7 +67,7 @@ def check(folder):
     for key, obj in objects.items():
         if obj['status'] != 'ok':
             blocked.append(key+'_'+obj['status'])
-    result = dict(session=folder.name, sample_ms=obs['end_ms'], axes=axes,
+    result = dict(position_band=classify(obs["raw_ticks"], calibration["joints"]), session=folder.name, sample_ms=obs['end_ms'], axes=axes,
                   windows_gap_ms=obs['windows_sample_gap_ms'], objects=objects,
                   wrist=wrist_result, blockers=blocked, motion_allowed=False, units='ticks and pixels')
     previous = FIELD/'m1-observations'/'m1-3-standup-test.json'
@@ -103,8 +104,9 @@ def show(folder, report):
                      zip(('红','蓝','绿','白盒'), ('red','blue','green','tray'))))
     for a, name in zip(report['axes'], NAMES):
         diff = a['margin']
-        note = f'越界 {-diff} 格' if diff < 0 else f'余量 {diff} 格'
-        line(f"ID {a['id']}    {name}    {a['ticks']}      软件范围 {a['low']} – {a['high']}      {note}",
+        note = ('超出历史扫描' if not a['in_sweep'] else
+                f'历史扫描内，距工作区 {-diff} 格' if diff<0 else f'工作区余量 {diff} 格')
+        line(f"ID {a['id']}    {name}    {a['ticks']}      工作范围 {a['low']} – {a['high']}      {note}",
              '#ad3615' if diff < 0 else '#183248', 15)
     if 'history' in report:
         delta = report['history']['delta_from_rest_ticks']
