@@ -16,3 +16,6 @@ Windows 保留两台外接相机，Mac 本地接从臂 USB。Windows 已部署 m
 
 ## 关节方向实验
 打开 [关节方向实验](关节方向实验.html) 看同一仿真起点的两种方向假设。复算命令为 ../.venv/bin/python sim/compare_mapping.py，使用已保存的初次只读快照。全程无需串口或网络。
+
+## M2-01 · 离线入盒判分
+打开[交互式入盒判定实验](入盒判定实验.html)，选择七种初始条件并调整稳定阈值。运行 ../.venv/bin/python sim/tray_report.py 可重新生成。此判分器只用于仿真评估，不向智能体返回物体真值。

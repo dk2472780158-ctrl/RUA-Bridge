@@ -11,7 +11,7 @@ RED = np.array([[.26,-.075,.015],[.26,.065,.015]])
 HOME = np.r_[Q0, GRIP]
 
 
-def scene():
+def scene(extra_blocks=()):
     spec = mj.MjSpec.from_file(str(MODEL))
     def box(body, name, xyz, half, color):
         body.add_geom(name=name, type=mj.mjtGeom.mjGEOM_BOX,
@@ -27,13 +27,17 @@ def scene():
     cube = world.add_body(name='red_block',pos=RED[0])
     cube.add_freejoint()
     box(cube,'red',[0,0,0],[.015]*3,[.94,.025,.025,1])
+    for name, pos, color in extra_blocks:
+        body = world.add_body(name=name+"_block", pos=pos)
+        body.add_freejoint()
+        box(body,name,[0,0,0],[.015]*3,color)
     world.add_light(pos=[.45,-.35,.85],dir=[-.25,.35,-1],diffuse=[.68]*3)
     m = spec.compile()
     m.vis.headlight.ambient[:] = .39
     m.vis.headlight.diffuse[:] = .5
     m.site('gripper_frame').rgba[:] = [.05,1,.76,1]
     m.site('gripper_frame').size[0] = .005
-    assert m.nq==13 and m.nu==6
+    assert m.nq==13+7*len(extra_blocks) and m.nu==6
     return m
 
 
