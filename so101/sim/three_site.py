@@ -11,7 +11,7 @@ TOPS=[[[768,511],[897,494],[942,580],[805,603]],
 RIM=[[260,472],[608,432],[757,801],[294,891]]
 
 
-def main():
+def site():
     a=fit(TOPS)
     r=project(np.linalg.inv(a['top_to_pixel']),RIM)*40
     ref=current()
@@ -20,6 +20,11 @@ def main():
     layout=dict(zip(['red_block','blue_block','green_block'],xyz.tolist()))
     layout['white_tray']=(red+r.mean(0)*[-1,1]).tolist()
     b=Front(layout_mm=layout,tray_width_mm=90)
+    return b,r,layout
+
+
+def main():
+    b,r,layout=site()
     result,frames=run(b)
     result.update(source='lift-site/1797963833826260000/fixed.jpg',layout_mm=layout,
                   inferred_rim_edges_mm=np.linalg.norm(r-np.roll(r,-1,axis=0),axis=1).tolist(),
