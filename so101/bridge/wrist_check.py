@@ -8,7 +8,7 @@ import numpy as np
 from vision import components, detect, FIELD, S
 
 
-def measure(im):
+def measure(im, *, diagnostic=False):
     if im.size != (1280, 720):
         raise ValueError('Unexpected wrist camera resolution')
     rgb=np.asarray(im.convert('RGB').resize((320,180)),dtype=int)
@@ -33,11 +33,14 @@ def measure(im):
     if len(jaws)!=2:
         return {'status':'jaw_pair_missing'}
     (x1,y1),(x2,y2)=jaws
+    status='ok'
     if not (300<x1<x2<910 and 24<x2-x1<450 and abs(y1-y2)<60):
-        return {'status':'jaw_geometry_uncertain'}
+        if not (diagnostic and 510<x1<590 and 910<=x2<1100 and abs(y1-y2)<30):
+            return {'status':'jaw_geometry_uncertain'}
+        status='wide_unverified'
     mid=(x1+x2)/2
     red_x=float((lo[0]+hi[0])/2)
-    return dict(status='ok',tip_px=jaws,jaw_mid_x_px=mid,
+    return dict(status=status,tip_px=jaws,jaw_mid_x_px=mid,
                 visible_red_box_px=np.r_[lo,hi].tolist(),
                 red_box_mid_x_px=red_x,dx_px=red_x-mid)
 
