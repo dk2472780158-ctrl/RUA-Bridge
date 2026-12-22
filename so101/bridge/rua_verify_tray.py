@@ -23,7 +23,7 @@ def check(path, *, red_only=False):
                 incomplete=[k for k,v in objs.items() if v['status']!='ok'])
 
 
-def verify(before,after, *, red_only=False):
+def verify(before,after, *, red_only=False,manual_roi=None):
     base=Path(__file__).with_name('rua_regions_worker.py').read_text()
     worker=base+"""
 def verify_pair():
@@ -38,10 +38,12 @@ def verify_pair():
 verify_pair()
 """
     boxes=[]
-    for path in (before,after):
+    for path in (() if manual_roi else (before,after)):
         corners=check(path,red_only=red_only)['objects']['tray']['corners']
         x,y=zip(*corners)
         boxes.append([max(x[0],x[3]),max(y[0],y[1]),min(x[1],x[2]),min(y[2],y[3])])
+    if manual_roi:
+        boxes=[manual_roi]*2
     a,b=before.read_bytes(),after.read_bytes()
     cmd=('cd rua_bridge && exec env HF_HOME=$HOME/hf_cache HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=1 '
          'timeout 110 "$HOME/miniconda3/envs/halo-tracker/bin/python" -c '+shlex.quote(worker)+' '+str(len(a))+' '+shlex.quote(json.dumps(boxes)))
@@ -50,7 +52,9 @@ verify_pair()
         raise RuntimeError(proc.stderr.decode(errors='replace')[-750:])
     r=json.loads(proc.stdout)
     print(r)
-    r.update(before=check(before,red_only=red_only),after=check(after,red_only=red_only),motion_allowed=False,autonomous_success=False)
+    r.update(motion_allowed=False,autonomous_success=False,manual_roi=manual_roi)
+    if not manual_roi:
+        r.update(before=check(before,red_only=red_only),after=check(after,red_only=red_only))
     (after.parent/'tray-crop-verify.json').write_text(json.dumps(r,indent=2))
 
 
