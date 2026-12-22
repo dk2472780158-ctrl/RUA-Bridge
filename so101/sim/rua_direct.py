@@ -25,9 +25,13 @@ def parse(cmd):
     return None
 
 class Episode:
-    def __init__(self,target,backend='local-script'):
+    def __init__(self,target,backend='local-script',*,field_layout=False):
         if target not in ('B','G'): raise ValueError(target)
-        self.b=Front(tops=TOPS)
+        if field_layout:
+            from field_bench import current
+            self.b=current()
+        else:
+            self.b=Front(tops=TOPS)
         self.target=target
         self.backend=backend
         self.d=self.b.reset()
@@ -109,8 +113,9 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument('--online-skydive',action='store_true',help='Use third-party credentials and send synthetic frames')
+    p.add_argument('--field-layout',action='store_true',help='Use the 170 mm yaw axis scene in simulation')
     args=p.parse_args()
-    env=Episode(secrets.choice('BG'),'unofficial-skydive' if args.online_skydive else 'local-script')
+    env=Episode(secrets.choice('BG'),'unofficial-skydive' if args.online_skydive else 'local-script',field_layout=args.field_layout)
     try:
         if args.online_skydive: asyncio.run(live(env))
         else:

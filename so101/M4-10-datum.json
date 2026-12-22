@@ -1,0 +1,815 @@
+{
+  "session": "84ac953e-baf0-4e13-b6f5-c9ff2f6adee6",
+  "manual_tops": [
+    [
+      [
+        1133,
+        524
+      ],
+      [
+        1263,
+        508
+      ],
+      [
+        1306,
+        599
+      ],
+      [
+        1170,
+        619
+      ]
+    ],
+    [
+      [
+        1041,
+        281
+      ],
+      [
+        1155,
+        281
+      ],
+      [
+        1168,
+        349
+      ],
+      [
+        1038,
+        350
+      ]
+    ],
+    [
+      [
+        1224,
+        850
+      ],
+      [
+        1373,
+        826
+      ],
+      [
+        1427,
+        952
+      ],
+      [
+        1274,
+        979
+      ]
+    ]
+  ],
+  "manual_outer_rim": [
+    [
+      628,
+      481
+    ],
+    [
+      980,
+      440
+    ],
+    [
+      1105,
+      837
+    ],
+    [
+      650,
+      903
+    ]
+  ],
+  "edge_mm": 40,
+  "top_rms_px": 2.2170977359828097,
+  "relative_red_blue_green_mm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -3.6728015294484218,
+      -123.9025195998629
+    ],
+    [
+      -9.56471863486222,
+      123.65350611204562
+    ]
+  ],
+  "rim_if_coplanar_mm": [
+    [
+      -163.292023815272,
+      -68.06999265312349
+    ],
+    [
+      -56.43263090315199,
+      -67.20411695753567
+    ],
+    [
+      -57.7863119306022,
+      93.24383954507982
+    ],
+    [
+      -171.32842226043184,
+      90.81237068367786
+    ]
+  ],
+  "rim_edges_if_coplanar_mm": [
+    106.86290092575183,
+    160.45366682687333,
+    113.5681419191807,
+    159.0854772738754
+  ],
+  "distances_mm": null,
+  "anchor": null,
+  "heading_verified": false,
+  "motion_allowed": false,
+  "mismatched": [
+    {
+      "layout_mm": {
+        "red_block": [
+          170.0,
+          0.0
+        ],
+        "blue_block": [
+          173.67280152944844,
+          -123.9025195998629
+        ],
+        "green_block": [
+          179.56471863486223,
+          123.65350611204562
+        ],
+        "white_tray": [
+          282.2098472273645,
+          12.195525154524628
+        ]
+      },
+      "width_mm": 90,
+      "scene": "9757db4ae08555b277caa64c112c399edac278b6d29996ae9e8ddb1f0cb3c649",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        }
+      ],
+      "physical": "model_origin",
+      "planned": "yaw_axis"
+    },
+    {
+      "layout_mm": {
+        "red_block": [
+          170.0,
+          0.0
+        ],
+        "blue_block": [
+          173.67280152944844,
+          -123.9025195998629
+        ],
+        "green_block": [
+          179.56471863486223,
+          123.65350611204562
+        ],
+        "white_tray": [
+          282.2098472273645,
+          12.195525154524628
+        ]
+      },
+      "width_mm": 110,
+      "scene": "da67202f08e173e0b7992bc7d29797a8bfd3918db9a0d2810fa69a7087ba9fe2",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        }
+      ],
+      "physical": "model_origin",
+      "planned": "yaw_axis"
+    },
+    {
+      "layout_mm": {
+        "red_block": [
+          208.83530000000002,
+          -8.97657e-06
+        ],
+        "blue_block": [
+          212.50810152944842,
+          -123.9025285764329
+        ],
+        "green_block": [
+          218.40001863486225,
+          123.65349713547562
+        ],
+        "white_tray": [
+          321.0451472273645,
+          12.195516177954628
+        ]
+      },
+      "width_mm": 90,
+      "scene": "c9c52b59d294b9ac545e9363bf1196869051cdf6f485a074529af93c3b70114c",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        }
+      ],
+      "physical": "yaw_axis",
+      "planned": "model_origin"
+    },
+    {
+      "layout_mm": {
+        "red_block": [
+          208.83530000000002,
+          -8.97657e-06
+        ],
+        "blue_block": [
+          212.50810152944842,
+          -123.9025285764329
+        ],
+        "green_block": [
+          218.40001863486225,
+          123.65349713547562
+        ],
+        "white_tray": [
+          321.0451472273645,
+          12.195516177954628
+        ]
+      },
+      "width_mm": 110,
+      "scene": "b0d6be6e6e5d7efcdaf4fd90ad7b07f8abe2f87cbf7845e9bcb5cf98ddfcfcb8",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 0.0,
+          "held_peak_mm": 0.0,
+          "stable_s": 0.0,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": false,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": null
+        }
+      ],
+      "physical": "yaw_axis",
+      "planned": "model_origin"
+    }
+  ],
+  "yaw_axis_world_mm": [
+    38.835300000000004,
+    -8.97657e-06
+  ],
+  "red_radius_assumed_mm": 170,
+  "assumption": "Red along model +X, tray and block tops coplanar, aligned axes, 40 mm cubes",
+  "groups": [
+    {
+      "layout_mm": {
+        "red_block": [
+          170.0,
+          0.0
+        ],
+        "blue_block": [
+          173.67280152944844,
+          -123.9025195998629
+        ],
+        "green_block": [
+          179.56471863486223,
+          123.65350611204562
+        ],
+        "white_tray": [
+          282.2098472273645,
+          12.195525154524628
+        ]
+      },
+      "width_mm": 90,
+      "scene": "9757db4ae08555b277caa64c112c399edac278b6d29996ae9e8ddb1f0cb3c649",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.49,
+          "held_peak_mm": 82.77,
+          "stable_s": 0.845,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 10.28
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.54,
+          "held_peak_mm": 74.96,
+          "stable_s": 0.825,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 6.45
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.54,
+          "held_peak_mm": 74.72,
+          "stable_s": 0.81,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 5.93
+        }
+      ],
+      "datum": "model_origin"
+    },
+    {
+      "layout_mm": {
+        "red_block": [
+          170.0,
+          0.0
+        ],
+        "blue_block": [
+          173.67280152944844,
+          -123.9025195998629
+        ],
+        "green_block": [
+          179.56471863486223,
+          123.65350611204562
+        ],
+        "white_tray": [
+          282.2098472273645,
+          12.195525154524628
+        ]
+      },
+      "width_mm": 110,
+      "scene": "da67202f08e173e0b7992bc7d29797a8bfd3918db9a0d2810fa69a7087ba9fe2",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.49,
+          "held_peak_mm": 82.77,
+          "stable_s": 0.845,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 13.87
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.54,
+          "held_peak_mm": 74.96,
+          "stable_s": 0.825,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 6.51
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.54,
+          "held_peak_mm": 74.72,
+          "stable_s": 0.81,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 5.09
+        }
+      ],
+      "datum": "model_origin"
+    },
+    {
+      "layout_mm": {
+        "red_block": [
+          208.83530000000002,
+          -8.97657e-06
+        ],
+        "blue_block": [
+          212.50810152944842,
+          -123.9025285764329
+        ],
+        "green_block": [
+          218.40001863486225,
+          123.65349713547562
+        ],
+        "white_tray": [
+          321.0451472273645,
+          12.195516177954628
+        ]
+      },
+      "width_mm": 90,
+      "scene": "c9c52b59d294b9ac545e9363bf1196869051cdf6f485a074529af93c3b70114c",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.485,
+          "held_peak_mm": 83.26,
+          "stable_s": 0.84,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 11.92
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.535,
+          "held_peak_mm": 76.41,
+          "stable_s": 0.8,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 7.77
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.53,
+          "held_peak_mm": 75.87,
+          "stable_s": 0.76,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 7.22
+        }
+      ],
+      "datum": "yaw_axis"
+    },
+    {
+      "layout_mm": {
+        "red_block": [
+          208.83530000000002,
+          -8.97657e-06
+        ],
+        "blue_block": [
+          212.50810152944842,
+          -123.9025285764329
+        ],
+        "green_block": [
+          218.40001863486225,
+          123.65349713547562
+        ],
+        "white_tray": [
+          321.0451472273645,
+          12.195516177954628
+        ]
+      },
+      "width_mm": 110,
+      "scene": "b0d6be6e6e5d7efcdaf4fd90ad7b07f8abe2f87cbf7845e9bcb5cf98ddfcfcb8",
+      "results": [
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "red",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.485,
+          "held_peak_mm": 83.26,
+          "stable_s": 0.84,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 14.14
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "blue",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.535,
+          "held_peak_mm": 76.41,
+          "stable_s": 0.8,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 8.47
+        },
+        {
+          "offset_mm": [
+            0,
+            0
+          ],
+          "target": "green",
+          "mode": "direct",
+          "switch_s": null,
+          "close": 0.345,
+          "duration_s": 7.7,
+          "dual_lift_s": 2.53,
+          "held_peak_mm": 75.87,
+          "stable_s": 0.76,
+          "finger_desk": false,
+          "limit_excess_rad": 0.0,
+          "success": true,
+          "finger_wall_phases": [],
+          "transfer_wall_touch": false,
+          "transfer_aabb_gap_mm": 5.97
+        }
+      ],
+      "datum": "yaw_axis"
+    }
+  ]
+}

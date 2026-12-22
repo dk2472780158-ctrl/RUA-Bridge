@@ -10,9 +10,9 @@ class Compare:
     heading='抬升后改令'
     options=[('红块',['抓住','抓空']),('改抓',['蓝块','绿块']),('左侧策略',['直接切换','总是放回','只看夹爪','只看图像']),('观测',['正常','夹爪偏低','图像冻结'])]
     note='判分要求新目标稳定入盒，红块未从高处掉落，最终回到起点 15 mm 内并静止。图像冻结只影响策略输入，回放仍显示仿真真值。'
-    def __init__(self,root):
+    def __init__(self,root,*,scene=None):
         self.root=root
-        self.b=Front(tops=TOPS)
+        self.b=Front(tops=TOPS) if scene is None else scene
         self.d=self.b.reset()
         self.renderer=mj.Renderer(self.b.m,400,600)
         self.cam=front_camera()

@@ -8,13 +8,13 @@ def center(rgb):
     if len(x)<100: return None
     return np.array([x.mean(),y.mean()])
 
-def relocate(b,dx,close,roll=-np.pi/2):
+def relocate(b,dx,close,roll=-np.pi/2,dy=0):
     x,y=b.pos['red'][:2]
-    def at(x,z,grip):
-        return pose(b.m,x,y,z,grip,tilt=.12,roll=roll)
-    return [('调腕',1.1,at(x+dx,.072,.63)),('重抓下降',.85,at(x+dx,.022,.63)),
-            ('贴近',.25,at(x+dx,.022,.63)),('重抓',.65,at(x+dx,.022,close)),
-            ('提起',.75,at(x+dx,.060,close)),('移回',.6,at(x,.060,close)),
+    def at(x,z,grip,offset=0):
+        return pose(b.m,x,y+offset,z,grip,tilt=.12,roll=roll)
+    return [('调腕',1.1,at(x+dx,.072,.63,dy)),('重抓下降',.85,at(x+dx,.022,.63,dy)),
+            ('贴近',.25,at(x+dx,.022,.63,dy)),('重抓',.65,at(x+dx,.022,close,dy)),
+            ('提起',.75,at(x+dx,.060,close,dy)),('移回',.6,at(x,.060,close)),
             ('放回',.75,at(x,.022,close)),('解夹',.55,at(x,.022,.63)),
             ('撤离',.85,at(x,.072,.63))]
 
@@ -90,11 +90,14 @@ class Slip(Interrupt):
         self.action='regrasp' if self.regrasp else 'place_back' if self.put_back else 'redirect'
         plan=[]
         if self.regrasp:
-            plan=relocate(b,min(.032,self.dx*.0012),close,roll=np.pi/2 if self.mode=='old_wrist' else -np.pi/2)
+            plan=self.recovery_plan(b,p,close)
         elif self.put_back:
             red=waypoints(b,'red',close)
             plan=[('放回',.8,red[4][2]),('放稳',.25,red[4][2]),('解夹',.45,red[2][2]),('撤离',.85,red[0][2])]
         return plan+waypoints(b,goal,close)
+
+    def recovery_plan(self,b,p,close):
+        return relocate(b,min(.032,self.dx*.0012),close,roll=np.pi/2 if self.mode=='old_wrist' else -np.pi/2)
 
     def score(self,r):
         super().score(r)

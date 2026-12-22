@@ -6,6 +6,7 @@ from statistics import median
 from real_check import NAMES
 from session_check import capture
 from visit_fit import evaluate
+from spatial_fit import evaluate_geometry
 
 
 def plateaus(rows):
@@ -63,9 +64,10 @@ def analyze(folder):
         p['frames']=[str((sub/name).relative_to(folder)) for name in ('fixed.jpg','wrist.jpg')]
     fits=evaluate(folder,poses)
     missing=[f'axis_{i+1}_{r["status"]}' for i,r in enumerate(fits) if r['status']!='review_only']
+    geometry=evaluate_geometry(folder)
+    missing.extend(k for k,r in geometry.items() if r['status']!='review_only')
     result=dict(pairs=len(rows),candidates=poses,distinct_levels=counts,
-                diagnostics=fits,missing=missing+['grasp_center',
-                         'base_frame_landmarks_and_validation_points'],
+                diagnostics=fits,geometry=geometry,missing=missing,
                 motion_allowed=False,calibration_verified=False)
     (folder/'visit.json').write_text(json.dumps(result,indent=2))
     return result
@@ -78,8 +80,10 @@ def describe(folder,report):
     for p in report['candidates']:
         lines.append(f"样本 {p['index']}    持续 {p['duration_ms']} ms    超出软件范围的电机 {p['outside_soft_limits']}")
     lines.append('各轴参考拟合状态   '+' / '.join(r['status'] for r in report['diagnostics']))
+    for k,r in report['geometry'].items():
+        lines.append(f"{k}   {r['status']}   "+(f"复验最大误差 {r['max_check_mm']:.2f} mm" if 'max_check_mm' in r else r.get('reason','')))
     lines+=['读数变化不证明关节方向。未写入参数，未授权运动。',
-            '待验证    关节参考角、夹爪开度和中心、相机到基座的对应点及复验点。',str(folder)]
+            '拟合值仅供复核，不能用于驱动。',str(folder)]
     return '\n'.join(lines)
 
 
