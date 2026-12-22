@@ -80,7 +80,8 @@ def evaluate_geometry(folder):
     for key,fn in groups.items():
         item=data['groups'][key]
         if not item['source'].strip() or not item['fit'] or not item['check']:
-            result[key]=dict(status='missing')
+            result[key]=dict(status='missing',fit=len(item['fit']),check=len(item['check']),
+                             source_missing=not bool(item['source'].strip()))
             continue
         try:
             result[key]=fn(item['fit'],item['check'])

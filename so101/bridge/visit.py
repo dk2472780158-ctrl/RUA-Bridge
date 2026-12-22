@@ -3,8 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from statistics import median
-from real_check import NAMES
-from session_check import capture
+from calibration_review import NAMES,write_review
 from visit_fit import evaluate
 from spatial_fit import evaluate_geometry
 
@@ -46,9 +45,20 @@ def candidates(rows):
 
 
 def analyze(folder):
+    if not (folder/'session.json').exists():
+        raise ValueError('找不到采集批次')
+    # Retire only generated results before reevaluating changed input files.
+    for name in ('calibration-review.md','calibration-review.json','visit.json'):
+        (folder/name).unlink(missing_ok=True)
+
     summary=json.loads((folder/'session.json').read_text())
     frames=folder/'burst'
     rows=[json.loads((frames/str(i)/'observation.json').read_text()) for i in range(summary['pairs'])]
+    if not rows or any(len(r['raw_ticks'])!=6 for r in rows):
+        raise ValueError('没有有效的六轴采集数据')
+    ranges=[[min(v),max(v)] for v in zip(*(r['raw_ticks'] for r in rows))]
+    if ranges!=summary['range_ticks']:
+        raise ValueError('采集摘要与原始位置范围不一致')
     poses=candidates(rows)
     counts=[]
     for k in range(6):
@@ -69,6 +79,7 @@ def analyze(folder):
     result=dict(pairs=len(rows),candidates=poses,distinct_levels=counts,
                 diagnostics=fits,geometry=geometry,missing=missing,
                 motion_allowed=False,calibration_verified=False)
+    write_review(folder,result)
     (folder/'visit.json').write_text(json.dumps(result,indent=2))
     return result
 
@@ -76,7 +87,7 @@ def analyze(folder):
 def describe(folder,report):
     lines=[f"只读采集完成   {report['pairs']} 组配对    {len(report['candidates'])} 个不同静止姿态",
            '各轴可区分的读数档数（含重复姿态过滤）']
-    lines+=['   '.join(f'{n} {c}' for n,c in zip(NAMES,report['distinct_levels']))]
+    lines+=['   '.join(f'{n} {c}' for n,c in zip(NAMES[:6],report['distinct_levels']))]
     for p in report['candidates']:
         lines.append(f"样本 {p['index']}    持续 {p['duration_ms']} ms    超出软件范围的电机 {p['outside_soft_limits']}")
     lines.append('各轴参考拟合状态   '+' / '.join(r['status'] for r in report['diagnostics']))
@@ -93,6 +104,9 @@ if __name__=='__main__':
     group.add_argument('--replay',type=Path)
     group.add_argument('--seconds',type=int,choices=range(6,121),metavar='6..120')
     args=parser.parse_args()
-    folder=args.replay or capture(seconds=args.seconds,require_disabled=True)
+    folder=args.replay
+    if folder is None:
+        from session_check import capture
+        folder=capture(seconds=args.seconds,require_disabled=True)
     report=analyze(folder)
     print(describe(folder,report))
