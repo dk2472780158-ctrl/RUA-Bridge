@@ -1,0 +1,22 @@
+{
+  "samples": 16,
+  "valid": 16,
+  "motion_allowed": false,
+  "units": "wrist image pixels, positive right",
+  "depth_verified": false,
+  "status": "measured",
+  "median_dx_px": 262.0,
+  "range_px": [
+    262.0,
+    262.0
+  ],
+  "fixed_frames": 13,
+  "fixed_ok": {
+    "red": 13,
+    "blue": 13,
+    "green": 0,
+    "tray": 13
+  },
+  "source": "1797959115837536000",
+  "scope": "Static pose only. Visible red bounding box vs projected jaw tips. No physical displacement inferred."
+}

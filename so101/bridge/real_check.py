@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 from vision import FIELD, detect
+from wrist_check import measure
 
 NAMES = ('底座', '肩部', '肘部', '腕俯仰', '腕旋转', '夹爪')
 
@@ -55,8 +56,10 @@ def check(folder):
         objects = detect(im)['objects']
         frame = im.convert('RGB')
     with Image.open(folder/'wrist.jpg') as wrist:
-        wrist.load()
+        wrist_result = measure(wrist)
     blocked = ['joint_mapping_unverified', 'camera_to_base_unverified', 'read_only']
+    if wrist_result['status'] != 'ok':
+        blocked.append('wrist_'+wrist_result['status'])
     for axis in axes:
         if axis['margin'] < 0:
             blocked.append('soft_limit_id%d' % axis['id'])
@@ -65,7 +68,7 @@ def check(folder):
             blocked.append(key+'_'+obj['status'])
     result = dict(session=folder.name, sample_ms=obs['end_ms'], axes=axes,
                   windows_gap_ms=obs['windows_sample_gap_ms'], objects=objects,
-                  blockers=blocked, motion_allowed=False, units='ticks and pixels')
+                  wrist=wrist_result, blockers=blocked, motion_allowed=False, units='ticks and pixels')
     previous = FIELD/'m1-observations'/'m1-3-standup-test.json'
     if previous.is_file():
         result['history'] = compare_history(obs['raw_ticks'], calibration,
