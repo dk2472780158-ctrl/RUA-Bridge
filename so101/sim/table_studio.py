@@ -4,9 +4,10 @@ from pathlib import Path
 import tkinter as tk
 from PIL import Image,ImageTk
 from workshop import BG,MINT,GOLD,DIM,frame,text,button
-from table_fit import fit,CORNERS,np
+from table_fit import fit,np
+from retake import PHOTO,TOPS as CORNERS,rim_metrics
 
-DIR=Path(__file__).resolve().parents[1]/'field/table/1797955094154064000'
+DIR=PHOTO.parent
 
 class Table:
     def __init__(self,root):
@@ -14,13 +15,15 @@ class Table:
         root.configure(bg=BG)
         text(root,'01   核对顶面四角     /     02   填入尺寸     /     03   检查距离',18,MINT,True).pack(anchor='w',padx=16,pady=12)
         self.points=CORNERS.copy()
+        self.rim=json.loads((DIR/'observations.json').read_text())[-1]['objects']['tray']['corners']
         self.drag=None
         left=frame(root,BG)
         left.pack(side='left',padx=12,pady=10)
-        self.photo=ImageTk.PhotoImage(Image.open(DIR/'fixed.jpg').resize((768,432)))
+        self.photo=ImageTk.PhotoImage(Image.open(PHOTO).resize((768,432)))
         self.canvas=tk.Canvas(left,width=768,height=432,highlightthickness=0)
         self.canvas.pack()
         self.canvas.create_image(0,0,image=self.photo,anchor='nw')
+        self.canvas.create_polygon(*(np.array(self.rim)*.4).ravel(),outline=GOLD,fill='',width=2)
         self.canvas.bind('<ButtonPress-1>',self.start)
         self.canvas.bind('<B1-Motion>',self.move)
         self.canvas.bind('<ButtonRelease-1>',lambda e:setattr(self,'drag',None))
@@ -85,9 +88,11 @@ class Table:
         dist=np.array(out['distances'])*(edge or 1)
         lines=[f'{name}    {d:.2f} {units}' for name,d in zip(('红蓝','红绿','蓝绿'),dist)]
         lines.append(f"顶面拟合误差  {out['rms_px']:.2f} px")
+        if edge and edge==vals['height']:
+            lines.append(f"红块到盒边约  {rim_metrics(out,self.rim,edge)['gap_mm']:.0f} mm")
         if edge and vals['check']: lines.append(f"蓝绿实测偏差  {dist[2]-vals['check']:+.1f} mm")
         self.info.config(text='\n'.join(lines))
-        self.data=dict(base_calibrated=False,image='fixed.jpg',corners=self.points.tolist(),inputs_mm=vals,fit_edge_units=out)
+        self.data=dict(base_calibrated=False,image=PHOTO.name,corners=self.points.tolist(),inputs_mm=vals,fit_edge_units=out)
     def save(self):
         if self.data is None: return
         path=DIR/f'fit-{time.time_ns()}.json'

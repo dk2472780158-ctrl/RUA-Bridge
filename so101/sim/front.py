@@ -33,10 +33,13 @@ def resize_tray(tree):
         geom(f'y{i}',(x-2*w,w,h),(0,i*(y-w),h))
 
 class Front(Bench):
-    def __init__(self,tilt=.25,folder=WORK,use_gap=True):
+    def __init__(self,tilt=.25,folder=WORK,use_gap=True,tops=None):
         super().__init__(folder)
         tree=ET.parse(folder/'场景-05.xml')
         self.xy=dict(XY_MM)
+        if tops is not None:
+            for key,(u,v) in zip(('red_block','blue_block','green_block'),fit(tops)['red_blue_green']):
+                self.xy[key]=(round(cx-u*edge,2),round(cy+v*edge,2))
         if use_gap:
             near=cx+edge/2+TRAY['red_to_near_wall_gap_mm']
             self.xy['white_tray']=(near+5*TRAY['reported']['width'],0)
