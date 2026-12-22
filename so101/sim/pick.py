@@ -52,7 +52,14 @@ def waypoints(b,color,close):
             ('夹紧',.5,pin),('持物',.2,pin),('抬升',.8,lift),('确认',.15,lift),
             ('转运',1.65,end),('盒上',.3,end),('松开',.4,release),('验收',.9,release)]
 
-def run(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
+def run(*args,**kwargs):
+    steps=rollout(*args,**kwargs)
+    while True:
+        try: next(steps)
+        except StopIteration as end: return end.value
+
+def rollout(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
+    """Yield only after MuJoCo advances. Pausing here preserves all dynamic state."""
     if target not in COLORS or mode not in ('A','B','C','E'):
         raise ValueError('未知实验条件')
     m=b.m
@@ -145,6 +152,7 @@ def run(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
                 for k in others)
             ticks=ticks+1 if ok else 0
             frames.append((d.time,name,d.qpos.copy(),len(contacts),z,ticks*dt))
+            yield frames[-1]
         start=ref.copy()
     result=dict(offset_mm=offset_mm,target=target,mode=mode if when is not None else 'direct',switch_s=when,
                 close=close,duration_s=round(d.time,3),dual_lift_s=round(best*dt,3),

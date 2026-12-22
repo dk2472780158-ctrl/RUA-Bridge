@@ -1,5 +1,7 @@
 # SO-101 双机实验台
 
+主线入口为 [RUA 离屏仿真与可选 Skydive 策略](RUA-DIRECT.md)。默认只在本地执行。
+
 Windows 保留两台外接相机，Mac 本地接从臂 USB。Windows 已部署 mac-link/DualFrames.exe 和 HANDOFF-MAC.md。只在 Mac 发起请求时启动，复用 SSH 22，不开放其他端口。所有程序均无运动接口，禁止从图像误差或机械范围推断真机已可执行。
 
 ## 直接双击
@@ -36,7 +38,7 @@ Windows 保留两台外接相机，Mac 本地接从臂 USB。Windows 已部署 m
 
 帧差为改令步与前一步的 J1 参考角之差绝对值，连续曲线在相邻采样点也可有非零差值。加速峰按改令步开始的 20 个步长内 J1 实际角速度相邻差分除以 0.005 s，再取绝对最大值。全程峰速和该局部峰值是不同指标。B 的实际接管可能晚于观测窗口，因此不能用该窗口单独给策略排名。路径长度为夹爪参考点从首步末到最后一步末的折线长度。所有测试只到方块上方，未测试抓取、接触或硬件。
 
-## Skydive 桌面改令实验
+## 历史桌面实验（不参与主线）
 
 启动 [Skydive改令.command](Skydive改令.command)。窗口不连接串口或相机。在窗口点击「复制 Skydive 任务」，在 Mac 版 ChatGPT 的 Skydive 中粘贴并执行，保持实验窗口可见。参见 [OpenAI 的 Skydive 介绍](https://openai.com/index/meet-skydive/)。这里使用屏幕和鼠标交互，程序没有调用专用 Skydive API。
 

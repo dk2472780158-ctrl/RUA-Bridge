@@ -1,0 +1,2 @@
+# Optional third-party adapter only. Use in a separate environment.
+openai-skydive==0.1.2
