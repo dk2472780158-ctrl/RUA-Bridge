@@ -9,7 +9,7 @@ def review(folder):
     cfg=verify(folder)
     hist=json.loads((folder/'so101-calibration-v1.json').read_text())['joints'][2]
     after=json.loads((folder/'after.json').read_text())
-    logs=list(folder.glob('passive-*.jsonl'))
+    logs=[p for p in folder.glob('passive-*.jsonl') if p.stem.removeprefix('passive-').isdigit()]
     if len(logs)!=1:
         raise ValueError('Need one recording per backup')
     rows=[json.loads(line) for line in logs[0].read_text().splitlines()]
