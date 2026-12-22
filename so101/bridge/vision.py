@@ -31,7 +31,7 @@ def masks(im):
             'blue':(b>80)&(b-r>55)&(b-g>42),
             'green':(g>70)&(g-r>34)&(g-b>18)},rgb.mean(axis=2)
 
-def rim(gray):
+def rim(gray,seed=205):
     # Search this fixed camera's tray area. Each rim side must be brighter
     # than the adjacent shadow. Fit four independent sloped lines.
     def side(a,center,span,lo,hi,direction,slopes,ridge=False):
@@ -46,7 +46,7 @@ def rim(gray):
         return float(slopes[i]),float(offsets[j]-slopes[i]*center),round(float(score[i,j]),1)
     # Find a white region in the left workspace as a search seed.
     crop=gray[65:210,60:195]
-    yy,xx=np.nonzero(crop>205)
+    yy,xx=np.nonzero(crop>seed)
     if len(xx)<450: return None
     cy=int(np.median(yy))+65
     cx=int(np.median(xx))+60+14
@@ -81,7 +81,22 @@ def detect(im):
                 box=np.r_[lo,hi].tolist(),pixel=None if truncated else ((lo+hi)/2).tolist()))
         objects[name]=candidates[0] if len(candidates)==1 else dict(
             status='ambiguous' if candidates else 'missing',pixel=None)
+    # Recover a translated search window only when both visible blocks agree.
+    # This offset is a detection hint and cannot update camera extrinsics.
     tray=rim(gray)
+    red,blue=objects['red']['pixel'],objects['blue']['pixel']
+    if tray is None and red and blue:
+        shifts=np.array([red,blue])-[[878,560],[758,306]]
+        dx,dy=np.rint(shifts.mean(axis=0)/S).astype(int)
+        if (np.max(np.abs(shifts[0]-shifts[1]))<=24 and
+                10<=dx<=160 and -40<=dy<=40):
+            window=np.zeros_like(gray)
+            y0,y1=max(0,-dy),min(len(gray),len(gray)-dy)
+            window[y0:y1,:gray.shape[1]-dx]=gray[y0+dy:y1+dy,dx:]
+            candidate=rim(window,seed=185)
+            if candidate is not None:
+                poly,scores=candidate
+                tray=(poly+S*np.array([dx,dy]),scores)
     objects['tray']=dict(status='missing',pixel=None)
     if tray is not None:
         poly,scores=tray
