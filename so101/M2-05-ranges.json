@@ -1,0 +1,17 @@
+{
+  "reported_mm": [
+    170,
+    210
+  ],
+  "assumed_reference": "base axis to centers",
+  "same_ray_clearance_mm": -25.0,
+  "photo_center_distance_mm": 122,
+  "photo_rim_edges_mm": [
+    166,
+    102,
+    172,
+    111
+  ],
+  "implied_angle_deg": 35,
+  "applied_to_simulation": false
+}
