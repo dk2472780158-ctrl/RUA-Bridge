@@ -1,0 +1,338 @@
+{
+  "mode": "rua-switch",
+  "start_ticks": [
+    2096,
+    963,
+    3123,
+    2746,
+    2180,
+    2454
+  ],
+  "steps": [
+    {
+      "label": "ready_lift",
+      "target": [
+        2094,
+        1520,
+        2720,
+        2505,
+        2178,
+        2720
+      ],
+      "arrived": [
+        2094,
+        1521,
+        2728,
+        2508,
+        2180,
+        2716
+      ]
+    },
+    {
+      "label": "hover_red",
+      "target": [
+        2092,
+        1850,
+        2435,
+        2822,
+        2178,
+        2720
+      ],
+      "arrived": [
+        2093,
+        1850,
+        2443,
+        2821,
+        2180,
+        2716
+      ]
+    },
+    {
+      "label": "at_red_open",
+      "target": [
+        2092,
+        2065,
+        2394,
+        2826,
+        2179,
+        2720
+      ],
+      "arrived": [
+        2094,
+        2067,
+        2401,
+        2825,
+        2180,
+        2716
+      ]
+    },
+    {
+      "label": "at_red_grip",
+      "target": [
+        2092,
+        2065,
+        2394,
+        2826,
+        2179,
+        2300
+      ],
+      "arrived": [
+        2094,
+        2066,
+        2395,
+        2824,
+        2180,
+        2304
+      ]
+    },
+    {
+      "label": "lift_red",
+      "target": [
+        2094,
+        1820,
+        2374,
+        2826,
+        2179,
+        2300
+      ],
+      "arrived": [
+        2093,
+        1830,
+        2384,
+        2827,
+        2180,
+        2303
+      ]
+    },
+    {
+      "label": "open_before_redirect",
+      "target": [
+        2093,
+        1830,
+        2384,
+        2827,
+        2180,
+        2720
+      ],
+      "arrived": [
+        2093,
+        1833,
+        2387,
+        2827,
+        2180,
+        2716
+      ]
+    },
+    {
+      "label": "hover_blue",
+      "target": [
+        2454,
+        1874,
+        2406,
+        2700,
+        2511,
+        2820
+      ],
+      "arrived": [
+        2445,
+        1875,
+        2411,
+        2705,
+        2508,
+        2818
+      ]
+    },
+    {
+      "label": "at_blue_open",
+      "target": [
+        2454,
+        2175,
+        2381,
+        2700,
+        2511,
+        2820
+      ],
+      "arrived": [
+        2451,
+        2157,
+        2379,
+        2701,
+        2507,
+        2818
+      ]
+    },
+    {
+      "label": "at_blue_grip",
+      "target": [
+        2454,
+        2175,
+        2381,
+        2700,
+        2511,
+        2300
+      ],
+      "arrived": [
+        2451,
+        2157,
+        2376,
+        2699,
+        2507,
+        2431
+      ]
+    },
+    {
+      "label": "lift_blue",
+      "target": [
+        2454,
+        1834,
+        2386,
+        2700,
+        2511,
+        2300
+      ],
+      "arrived": [
+        2449,
+        1843,
+        2389,
+        2702,
+        2508,
+        2414
+      ]
+    },
+    {
+      "label": "carry_blue",
+      "target": [
+        2280,
+        2040,
+        2005,
+        2780,
+        2400,
+        2300
+      ],
+      "arrived": [
+        2276,
+        2042,
+        2018,
+        2780,
+        2405,
+        2414
+      ]
+    },
+    {
+      "label": "tray_blue",
+      "target": [
+        2126,
+        2240,
+        1820,
+        2686,
+        2400,
+        2300
+      ],
+      "arrived": [
+        2126,
+        2244,
+        1827,
+        2688,
+        2404,
+        2414
+      ]
+    },
+    {
+      "label": "release_blue",
+      "target": [
+        2126,
+        2240,
+        1820,
+        2686,
+        2400,
+        2820
+      ],
+      "arrived": [
+        2126,
+        2249,
+        1828,
+        2688,
+        2404,
+        2816
+      ]
+    },
+    {
+      "label": "retreat",
+      "target": [
+        2126,
+        1650,
+        2520,
+        2650,
+        2178,
+        2820
+      ],
+      "arrived": [
+        2126,
+        1656,
+        2522,
+        2652,
+        2182,
+        2816
+      ]
+    },
+    {
+      "label": "park_safe",
+      "target": [
+        2094,
+        960,
+        3120,
+        2747,
+        2178,
+        2450
+      ],
+      "arrived": [
+        2096,
+        961,
+        3122,
+        2746,
+        2182,
+        2454
+      ]
+    }
+  ],
+  "rua_decision_stage1": {
+    "state_est": "empty",
+    "reobserve": false,
+    "action": "redirect",
+    "format_valid": true,
+    "latency_ms": 1465.6,
+    "raw_text": "{\"state_est\": \"empty\", \"reobserve\": false, \"action\": \"redirect\"}",
+    "model": "Qwen/Qwen3-VL-2B-Instruct+qwen3vl_statecot_sft_rurl",
+    "motion_allowed": false
+  },
+  "rua_decision": {
+    "state_est": "empty",
+    "reobserve": false,
+    "action": "redirect",
+    "format_valid": true,
+    "latency_ms": 1465.6,
+    "raw_text": "{\"state_est\": \"empty\", \"reobserve\": false, \"action\": \"redirect\"}",
+    "model": "Qwen/Qwen3-VL-2B-Instruct+qwen3vl_statecot_sft_rurl",
+    "motion_allowed": false
+  },
+  "before_jpg": "/Users/dengke/Documents/Codex/2026-12-22/x20/outputs/RUA-Bridge/so101/field/rua-live/1797971167105258000/before.jpg",
+  "switch_jpg": "/Users/dengke/Documents/Codex/2026-12-22/x20/outputs/RUA-Bridge/so101/field/rua-live/1797971167105258000/switch.jpg",
+  "recorded_frames": 124,
+  "timeline_json": "/Users/dengke/Documents/Codex/2026-12-22/x20/outputs/RUA-Bridge/so101/field/rua-live/1797971167105258000/timeline.json",
+  "end_ticks": [
+    2096,
+    961,
+    3122,
+    2746,
+    2182,
+    2454
+  ],
+  "torque_after": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

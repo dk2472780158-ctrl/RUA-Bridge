@@ -4,7 +4,7 @@
 
 RUA-Bridge 在 SO-101 上把这个问题拆成两层。Qwen3-VL-2B 根据抓取前后的画面和夹爪反馈判断旧任务的状态，选择恢复动作。机器人控制器负责把红块放回原位，再把蓝块送入白盒。
 
-[观看 2× 演示 · 22 秒](demos/rua_bridge_demo1_red_to_blue_2x.mp4) · [原速 · 41 秒](demos/rua_bridge_demo1_red_to_blue_place_back.mp4) · [逐步执行日志](demos/real-rua-rua-switch-1797970132424974000.json) · [实验结果](#results) · [训练目标](#rurl)
+[观看 Demo 1 · 有块安全放回 (2× · 22 秒)](demos/rua_bridge_demo1_red_to_blue_2x.mp4) · [Demo 1 原速 · 41 秒](demos/rua_bridge_demo1_red_to_blue_place_back.mp4) · [观看 Demo 2 · 空抓直接转向 `redirect` (2× · 19 秒)](demos/rua_bridge_demo2_empty_redirect_2x.mp4) · [Demo 1 日志](demos/real-rua-rua-switch-1797970132424974000.json) · [Demo 2 日志](demos/real-rua-rua-switch-1797971206182798000.json) · [实验结果](#results) · [训练目标](#rurl)
 
 | 改令时 · 红块仍在夹爪中 | 结束时 · 红块放回，蓝块入盒 |
 |:---:|:---:|
