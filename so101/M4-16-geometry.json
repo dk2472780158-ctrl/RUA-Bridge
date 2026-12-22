@@ -1,0 +1,144 @@
+{
+  "snapshot": "servo-config-1797960932167.json",
+  "motion_allowed": false,
+  "calibration_verified": false,
+  "table_z_mm": 0.0,
+  "lowest_base_vertex_mm": -3.734607210882472,
+  "hypothetical_mount_shift_mm": 3.734607210882472,
+  "clearance_cases": [
+    {
+      "case": "unmodified",
+      "elbow_deg": 98.10989010989012,
+      "clearance_mm": -14.281505188642866,
+      "if_base_lowest_vertex_on_desk_mm": -10.546897977760395
+    },
+    {
+      "case": "model_upper_only",
+      "elbow_deg": 96.82986737710912,
+      "clearance_mm": -9.497375573927675,
+      "if_base_lowest_vertex_on_desk_mm": -5.762768363045203
+    }
+  ],
+  "sensitivity": [
+    {
+      "joint": "shoulder_pan",
+      "mm_per_degree": -5.941428877775934e-06
+    },
+    {
+      "joint": "shoulder_lift",
+      "mm_per_degree": -1.7085763443791535
+    },
+    {
+      "joint": "elbow_flex",
+      "mm_per_degree": -3.708832432654212
+    },
+    {
+      "joint": "wrist_flex",
+      "mm_per_degree": -1.3528795442340602
+    },
+    {
+      "joint": "wrist_roll",
+      "mm_per_degree": 0.03753703024242938
+    }
+  ],
+  "finger_sections": [
+    {
+      "angle_rad": 0.0,
+      "depth_mm": -90.0,
+      "fixed_x": -6.6338958346290084,
+      "moving_x": 7.6776629165369545,
+      "gap_mm": 14.311558751165963,
+      "center_x_mm": 0.521883540953973
+    },
+    {
+      "angle_rad": 0.0,
+      "depth_mm": -94.0,
+      "fixed_x": -6.36712018301972,
+      "moving_x": 3.8623038122740807,
+      "gap_mm": 10.2294239952938,
+      "center_x_mm": -1.2524081853728197
+    },
+    {
+      "angle_rad": 0.0,
+      "depth_mm": -98.0,
+      "fixed_x": -6.332817069537225,
+      "moving_x": 4.297043065785279,
+      "gap_mm": 10.629860135322504,
+      "center_x_mm": -1.0178870018759731
+    },
+    {
+      "angle_rad": 0.345,
+      "depth_mm": -90.0,
+      "fixed_x": -6.6338958346290084,
+      "moving_x": 30.84581531558136,
+      "gap_mm": 37.47971115021036,
+      "center_x_mm": 12.105959740476175
+    },
+    {
+      "angle_rad": 0.345,
+      "depth_mm": -94.0,
+      "fixed_x": -6.36712018301972,
+      "moving_x": 30.47171471039652,
+      "gap_mm": 36.83883489341624,
+      "center_x_mm": 12.052297263688398
+    },
+    {
+      "angle_rad": 0.345,
+      "depth_mm": -98.0,
+      "fixed_x": -6.332817069537225,
+      "moving_x": 30.257224179108366,
+      "gap_mm": 36.59004124864559,
+      "center_x_mm": 11.962203554785571
+    },
+    {
+      "angle_rad": 0.53,
+      "depth_mm": -90.0,
+      "fixed_x": -6.6338958346290084,
+      "moving_x": 44.1474926192585,
+      "gap_mm": 50.78138845388751,
+      "center_x_mm": 18.756798392314746
+    },
+    {
+      "angle_rad": 0.53,
+      "depth_mm": -94.0,
+      "fixed_x": -6.36712018301972,
+      "moving_x": 43.26261111829767,
+      "gap_mm": 49.62973130131739,
+      "center_x_mm": 18.447745467638974
+    },
+    {
+      "angle_rad": 0.53,
+      "depth_mm": -98.0,
+      "fixed_x": -6.332817069537225,
+      "moving_x": 45.75001086899757,
+      "gap_mm": 52.0828279385348,
+      "center_x_mm": 19.70859689973017
+    },
+    {
+      "angle_rad": 0.6,
+      "depth_mm": -90.0,
+      "fixed_x": -6.6338958346290084,
+      "moving_x": 47.042598441005005,
+      "gap_mm": 53.67649427563401,
+      "center_x_mm": 20.204351303187998
+    },
+    {
+      "angle_rad": 0.6,
+      "depth_mm": -94.0,
+      "fixed_x": -6.36712018301972,
+      "moving_x": 49.165965378502186,
+      "gap_mm": 55.53308556152191,
+      "center_x_mm": 21.399422597741232
+    },
+    {
+      "angle_rad": 0.6,
+      "depth_mm": -98.0,
+      "fixed_x": -6.332817069537225,
+      "moving_x": 51.71315110228615,
+      "gap_mm": 58.045968171823375,
+      "center_x_mm": 22.69016701637446
+    }
+  ],
+  "nominal_pick_x_mm": 16.0,
+  "note": "Unloaded triangle mesh at local y=0.85 mm. Not a measured opening or a contact model."
+}

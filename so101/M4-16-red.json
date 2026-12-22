@@ -1,0 +1,518 @@
+{
+  "simulation_only": true,
+  "scene": "fb991288387dacb449c94e8852bff895b8d8daa526fc473f504818b71cbe2e4f",
+  "section": {
+    "angle_rad": 0.53,
+    "depth_mm": -94.0,
+    "fixed_x": -6.367120183019731,
+    "moving_x": 43.262611118297706,
+    "gap_mm": 49.629731301317435,
+    "center_x_mm": 18.44774546763899
+  },
+  "trials": [
+    {
+      "offset_mm": [
+        -9,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 0.0,
+      "held_peak_mm": 0.0,
+      "stable_s": 0.0,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": false,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": null,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        -9,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 0.0,
+      "held_peak_mm": 0.0,
+      "stable_s": 0.0,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": false,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": null,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        -9,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 0.0,
+      "held_peak_mm": 0.0,
+      "stable_s": 0.0,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": false,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": null,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        -9,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 0.0,
+      "held_peak_mm": 0.0,
+      "stable_s": 0.0,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": false,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": null,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        -6,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.52,
+      "held_peak_mm": 80.56,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 11.2,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        -6,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.505,
+      "held_peak_mm": 79.46,
+      "stable_s": 0.87,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.48,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        -6,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.52,
+      "held_peak_mm": 80.68,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 11.54,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        -6,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.505,
+      "held_peak_mm": 79.5,
+      "stable_s": 0.845,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.75,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        -3,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.505,
+      "held_peak_mm": 79.52,
+      "stable_s": 0.825,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 10.48,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        -3,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.485,
+      "held_peak_mm": 78.25,
+      "stable_s": 0.89,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.22,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        -3,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.5,
+      "held_peak_mm": 79.54,
+      "stable_s": 0.875,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 10.72,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        -3,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.485,
+      "held_peak_mm": 78.23,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.27,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        3,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.46,
+      "held_peak_mm": 76.58,
+      "stable_s": 0.9,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 8.32,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        3,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.435,
+      "held_peak_mm": 75.12,
+      "stable_s": 0.895,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 6.75,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        3,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.455,
+      "held_peak_mm": 76.63,
+      "stable_s": 0.905,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 8.44,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        3,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.435,
+      "held_peak_mm": 75.13,
+      "stable_s": 0.9,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 6.9,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        6,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.43,
+      "held_peak_mm": 74.72,
+      "stable_s": 0.91,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 7.46,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        6,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 1.99,
+      "held_peak_mm": 68.31,
+      "stable_s": 0.955,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": -1.72,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        6,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.43,
+      "held_peak_mm": 74.74,
+      "stable_s": 0.91,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 7.6,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        6,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.31,
+      "held_peak_mm": 68.4,
+      "stable_s": 0.96,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": -1.44,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        9,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.3,
+      "held_peak_mm": 68.4,
+      "stable_s": 0.935,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": -1.51,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        9,
+        -4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 0.72,
+      "held_peak_mm": 66.88,
+      "stable_s": 1.3,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": false,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": true,
+      "transfer_aabb_gap_mm": -27.04,
+      "center_method": "approach"
+    },
+    {
+      "offset_mm": [
+        9,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.3,
+      "held_peak_mm": 68.44,
+      "stable_s": 0.955,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": -1.24,
+      "center_method": "original"
+    },
+    {
+      "offset_mm": [
+        9,
+        4
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 0.79,
+      "held_peak_mm": 66.9,
+      "stable_s": 1.3,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": false,
+      "finger_wall_phases": [],
+      "transfer_wall_touch": true,
+      "transfer_aabb_gap_mm": -35.66,
+      "center_method": "approach"
+    }
+  ]
+}
