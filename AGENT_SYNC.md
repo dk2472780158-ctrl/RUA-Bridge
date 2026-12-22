@@ -101,7 +101,7 @@
 
 ## 六、三色真机执行与 4090 联动验收记录（Codex）
 
-- **真机**　[real_rua_pick.py](so101/bridge/real_rua_pick.py) 已接通红、蓝、绿抓放。三色使用各自的抓取、抬升、搬运和投放路点，起抓前根据固定相机质心修正前三轴。蓝、绿动作日志分别见本地 `so101/field/real-rua-pick-1797967793652509000.json` 和 `so101/field/real-rua-pick-1797967965231302000.json`。本节取代第五节中待录蓝绿路点的状态。
+- **真机**　`so101/bridge/real_rua_pick.py` 已接通红、蓝、绿抓放。三色使用各自的抓取、抬升、搬运和投放路点，起抓前根据固定相机质心修正前三轴。蓝、绿动作日志分别见本地 `so101/field/real-rua-pick-1797967793652509000.json` 和 `so101/field/real-rua-pick-1797967965231302000.json`。本节取代第五节中待录蓝绿路点的状态。
 - **改令实测**　`rua-switch` 抬红后切蓝，4090 上的 `Qwen/Qwen3-VL-2B-Instruct+qwen3vl_statecot_sft_rurl` 单次服务端耗时 1,557 ms，返回 `held / reobserve=false / place_back`。控制器先放回红块，再抓蓝入盒，归位后六轴使能均为 0。服务端 `motion_allowed=false`，调度由本地控制器负责。
 - **同一轮无手扶抓放**　[1080p 原速版](demos/rua_bridge_demo1_red_to_blue_place_back.mp4) · [1080p 2× 版](demos/rua_bridge_demo1_red_to_blue_2x.mp4) · [去除本机路径的日志](demos/real-rua-rua-switch-1797970132424974000.json)。原件 `so101/field/real-rua-rua-switch-1797970132424974000.json`，时间线 `so101/field/rua-live/1797970090602850000/timeline.json`，135 帧、17 个动作段。原速约 12.3 秒触发改令，32.1 秒开始释放蓝块。两版视频计一次试验。
 - **评测口径**　[README 消融表](README.md#results) 汇总 294 个场景、2,940 次 MuJoCo 运行。部署模型留出集成功 52/60，JSON 合规率 100%。真机演示单列，不与仿真合并。
