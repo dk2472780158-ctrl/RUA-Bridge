@@ -12,8 +12,7 @@ BASE='Qwen/Qwen3-VL-2B-Instruct'
 ADAPTER=Path('rua_train/vlm_grpo/outputs/lora_sft_grpo')
 
 
-def main():
-    image=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGB')
+def load_infer():
     if not (ADAPTER/'adapter_model.safetensors').is_file():
         raise FileNotFoundError('Missing RUA-Bridge adapter')
     processor=AutoProcessor.from_pretrained(ADAPTER,local_files_only=True)
@@ -25,6 +24,12 @@ def main():
             tokens=model.generate(**inputs,max_new_tokens=96,do_sample=False)
             raw=processor.tokenizer.decode(tokens[0,inputs['input_ids'].shape[1]:],skip_special_tokens=True).strip()
         return raw
+    return infer
+
+
+def main():
+    infer=load_infer()
+    image=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGB')
     boxes=json.loads(sys.argv[1])
     crops=[image.crop(box).resize((336,336)) for box in boxes]
     prompt=('Here are four numbered regions from a robot workspace. Task: put only the RED cube into the WHITE tray. '
@@ -41,5 +46,5 @@ def main():
     print(json.dumps(dict(model=BASE,adapter=str(ADAPTER),prompt=prompt,trials=trials)))
 
 
-if __name__=='__main__':
+if __name__=='__main__' and len(sys.argv)==2:
     main()
