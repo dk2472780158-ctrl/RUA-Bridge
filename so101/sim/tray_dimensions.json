@@ -1,0 +1,9 @@
+{
+  "reported": {"length": 17, "width": 9},
+  "assumed_unit": "cm",
+  "assumed_reference": "outer rim",
+  "assumed_long_axis": "Y",
+  "assumed_wall_mm": 6,
+  "assumed_height_mm": 38,
+  "assumed_floor_mm": 6
+}

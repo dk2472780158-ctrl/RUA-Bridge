@@ -86,7 +86,7 @@ class Studio:
         self.current=(title,args)
         caption='原布局  /  侧前方放盒'
         if isinstance(self.b,Front):
-            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  参照历史照片，距离与角度未标定'
+            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  白盒外沿暂按 170 × 90 mm，位置未标定'
         self.caption.config(text=caption)
         self.stop()
         r,self.frames=run(self.b,*args)

@@ -44,6 +44,9 @@ class Table:
         button(right,'恢复初始角点',self.reset).pack(fill='x',pady=4)
         self.note=text(right,'未标定基座，禁止用于控制。',13,DIM)
         self.note.pack(anchor='w')
+        dims=json.loads(Path(__file__).with_name('tray_dimensions.json').read_text())
+        for name,key in [('long','length'),('short','width')]:
+            self.fields[name].set(str(dims['reported'][key]*10))
         self.refresh()
 
     def reset(self):

@@ -3,7 +3,7 @@ import json
 import numpy as np
 import mujoco as mj
 from switch_bench import Bench, valid
-from tray_check import inspect, COLORS, HOLD
+from tray_check import inspect, opening, COLORS, HOLD
 
 def pose(m,x,y,z,grip=.6,tilt=0):
     # The grasp centre is offset towards the moving finger in the wrist frame.
@@ -115,7 +115,7 @@ def run(b,target,when=None,mode='E',close=.225,offset_mm=(0,0)):
             if held: peak=max(peak,z)
             ok=name in ('松开','验收') and inspect(m,d,target) and all(
                 np.any(np.abs(d.geom(k).xpos[:2]-d.geom('floor').xpos[:2]) >
-                    np.array([.068,.056])+(np.abs(d.geom(k).xmat.reshape(3,3))@m.geom(k).size)[:2])
+                    opening(m)+(np.abs(d.geom(k).xmat.reshape(3,3))@m.geom(k).size)[:2])
                 for k in others)
             ticks=ticks+1 if ok else 0
             frames.append((d.time,name,d.qpos.copy(),len(contacts),z,ticks*dt))

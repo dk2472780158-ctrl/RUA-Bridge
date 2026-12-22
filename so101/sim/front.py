@@ -1,9 +1,29 @@
 """Uncalibrated layout hypothesis. All distances are simulation inputs."""
-import hashlib
+import hashlib, json
+from pathlib import Path
 import xml.etree.ElementTree as ET
 from switch_bench import Bench, WORK, mj
 
 XY_MM={'blue_block':(220,-130),'red_block':(190,0),'green_block':(160,120),'white_tray':(330,0)}
+
+TRAY=json.loads(Path(__file__).with_name('tray_dimensions.json').read_text())
+def resize_tray(tree):
+    # Dimensions are outer extents. The mesh approximates a straight-sided tray.
+    x=TRAY['reported']['width']/200
+    y=TRAY['reported']['length']/200
+    w=TRAY['assumed_wall_mm']/2000
+    h=TRAY['assumed_height_mm']/2000
+    z=TRAY['assumed_floor_mm']/2000
+    if not (min(x,y)>2*w>0 and h>z>0):
+        raise ValueError('白盒尺寸无效')
+    def geom(name,size,pos):
+        obj=tree.find(f".//body[@name='white_tray']/geom[@name='{name}']")
+        obj.set('size',' '.join(map(str,size)))
+        obj.set('pos',' '.join(map(str,pos)))
+    geom('floor',(x,y,z),(0,0,z))
+    for i in (1,-1):
+        geom(f'x{i}',(w,y,h),(i*(x-w),0,h))
+        geom(f'y{i}',(x-2*w,w,h),(0,i*(y-w),h))
 
 class Front(Bench):
     def __init__(self,tilt=.25,folder=WORK):
@@ -13,6 +33,7 @@ class Front(Bench):
             node=tree.find(f".//body[@name='{key}']")
             height=0 if key=='white_tray' else .015
             node.set('pos',f'{x/1000} {y/1000} {height}')
+        resize_tray(tree)
         xml=ET.tostring(tree.getroot(),encoding='unicode')
         self.digest=hashlib.sha256(xml.encode()).hexdigest()
         self.m=mj.MjModel.from_xml_string(xml)
@@ -30,7 +51,6 @@ def front_camera():
     return cam
 
 if __name__=='__main__':
-    import json
     import math
     from pick import run,COLORS
     b=Front()
@@ -47,5 +67,5 @@ if __name__=='__main__':
             r['tilt_rad']=tilt
             rows.append(r)
         print(round(math.degrees(tilt),1),sum(r['success'] for r in rows[-9:]),'of 9')
-    report=dict(calibrated=False,xy_mm=XY_MM,scene=b.digest,mujoco=mj.__version__,dt=b.dt,rows=rows)
-    (b.folder.parent/'M2-05-front.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    report=dict(calibrated=False,tray=TRAY,xy_mm=XY_MM,scene=b.digest,mujoco=mj.__version__,dt=b.dt,rows=rows)
+    (b.folder.parent/'M2-05-tray.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')

@@ -12,12 +12,17 @@ COLORS=('red','blue','green')
 OUT=Path(__file__).parent/'frames'/'tray'
 HOLD=.30
 
+def opening(m):
+    """Half extents between opposing inner walls of the symmetric tray."""
+    return np.array([abs(m.geom(axis+'1').pos[i])-m.geom(axis+'1').size[i]
+                     for i,axis in enumerate('xy')])
+
 def inspect(m,d,name):
     """Box projection into the fixed axis-aligned tray; floor support is required."""
     box=d.geom(name)
     half=np.abs(box.xmat.reshape(3,3)) @ m.geom(name).size
     offset=box.xpos-d.geom('floor').xpos
-    inside=bool(np.all(np.abs(offset[:2])+half[:2] <= [.068,.056]))
+    inside=bool(np.all(np.abs(offset[:2])+half[:2] <= opening(m)))
     floor=False
     touching_arm=False
     for c in d.contact:
@@ -68,11 +73,11 @@ def run():
                 ok=[inspect(m,d,col) for col in COLORS]
                 # Reject any overlap of non-target cubes with the opening.
                 clear=all(np.any(np.abs(d.geom(k).xpos[:2]-d.geom('floor').xpos[:2]) >
-                       np.array([.068,.056])+(np.abs(d.geom(k).xmat.reshape(3,3))@m.geom(k).size)[:2])
+                       opening(m)+(np.abs(d.geom(k).xmat.reshape(3,3))@m.geom(k).size)[:2])
                        for k in COLORS[1:])
                 ticks=ticks+1 if ok[0] and clear else 0
             result=ticks*dt>=HOLD
-            naive=bool(np.all(np.abs(d.geom('red').xpos[:2]-d.geom('floor').xpos[:2])<[.068,.056]))
+            naive=bool(np.all(np.abs(d.geom('red').xpos[:2]-d.geom('floor').xpos[:2])<opening(m)))
             row=dict(case=case,xy=naive,valid=result,hold_s=round(ticks*dt,4),expected=expected)
             print(row)
             assert result==expected
