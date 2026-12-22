@@ -1,0 +1,1545 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "sft_ckpt": "rua_train/vlm_grpo/outputs/lora_sft_bal",
+  "grpo_diag": {
+    "steps": 180,
+    "group_size": 6,
+    "total_rollouts": 1080,
+    "nonzero_variance_groups": 16,
+    "nonzero_variance_frac": 0.0889,
+    "param_delta_l2": 0.90584,
+    "peak_vram_mib": 7455.0,
+    "train_elapsed_s": 231.77,
+    "rollouts_per_hour": 16775.6
+  },
+  "vlm_lora_sft_grpo_dev": {
+    "policy": "vlm_lora_sft_grpo_dev",
+    "n": 54,
+    "success_count": 46,
+    "success_rate": 0.8519,
+    "wilson_95ci": [
+      0.734,
+      0.923
+    ],
+    "slip_recovery": "12/18",
+    "reobserve_rate": 0.0,
+    "high_drop_rate": 0.037,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 14.78,
+    "mean_reward": 0.7077,
+    "format_valid_rate": 1.0,
+    "eval_elapsed_s": 52.11
+  },
+  "vlm_lora_sft_grpo_test": {
+    "policy": "vlm_lora_sft_grpo",
+    "n": 60,
+    "success_count": 50,
+    "success_rate": 0.8333,
+    "wilson_95ci": [
+      0.7197,
+      0.9069
+    ],
+    "slip_recovery": "14/20",
+    "reobserve_rate": 0.0,
+    "high_drop_rate": 0.0667,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 14.487,
+    "mean_reward": 0.6803,
+    "format_valid_rate": 1.0,
+    "eval_elapsed_s": 58.18
+  },
+  "paired_bootstrap": {
+    "grpo_vs_sft_reward": {
+      "n": 60,
+      "diff_mean": -0.0469,
+      "ci_low": -0.1203,
+      "ci_high": 0.0024
+    },
+    "grpo_vs_sft_success": {
+      "n": 60,
+      "diff_mean": -0.0333,
+      "ci_low": -0.0833,
+      "ci_high": 0.0
+    },
+    "grpo_vs_sft_extra_reward": {
+      "n": 60,
+      "diff_mean": -0.0453,
+      "ci_low": -0.1195,
+      "ci_high": 0.0047
+    }
+  },
+  "step_logs": [
+    {
+      "step": 1,
+      "scenario_id": "train_0045",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 2,
+      "scenario_id": "train_0034",
+      "mean_reward": 0.8513,
+      "std_reward": 0.0574,
+      "kl": 0.0,
+      "grad_norm": 0.55401,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 3,
+      "scenario_id": "train_0072",
+      "mean_reward": 0.6687,
+      "std_reward": 0.0574,
+      "kl": 3e-05,
+      "grad_norm": 0.40211,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 4,
+      "scenario_id": "train_0076",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 5,
+      "scenario_id": "train_0149",
+      "mean_reward": 0.7713,
+      "std_reward": 0.0574,
+      "kl": 0.00013,
+      "grad_norm": 0.47924,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 6,
+      "scenario_id": "train_0074",
+      "mean_reward": 0.8817,
+      "std_reward": 0.0599,
+      "kl": 7e-05,
+      "grad_norm": 1.17786,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 7,
+      "scenario_id": "train_0175",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 8,
+      "scenario_id": "train_0035",
+      "mean_reward": 0.8348,
+      "std_reward": 0.0638,
+      "kl": 0.0012,
+      "grad_norm": 1.73966,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 9,
+      "scenario_id": "train_0151",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 10,
+      "scenario_id": "train_0056",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 11,
+      "scenario_id": "train_0021",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 12,
+      "scenario_id": "train_0096",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 13,
+      "scenario_id": "train_0105",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 14,
+      "scenario_id": "train_0037",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 15,
+      "scenario_id": "train_0136",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 16,
+      "scenario_id": "train_0152",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 17,
+      "scenario_id": "train_0104",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 18,
+      "scenario_id": "train_0117",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 19,
+      "scenario_id": "train_0087",
+      "mean_reward": -0.0995,
+      "std_reward": 0.0235,
+      "kl": 0.00064,
+      "grad_norm": 1.34687,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 20,
+      "scenario_id": "train_0042",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 21,
+      "scenario_id": "train_0036",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 22,
+      "scenario_id": "train_0070",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 23,
+      "scenario_id": "train_0071",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 24,
+      "scenario_id": "train_0081",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 25,
+      "scenario_id": "train_0140",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 26,
+      "scenario_id": "train_0167",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 27,
+      "scenario_id": "train_0097",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 28,
+      "scenario_id": "train_0001",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 29,
+      "scenario_id": "train_0115",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 30,
+      "scenario_id": "train_0168",
+      "mean_reward": 0.7362,
+      "std_reward": 0.42,
+      "kl": 0.00188,
+      "grad_norm": 0.9792,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 31,
+      "scenario_id": "train_0055",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 32,
+      "scenario_id": "train_0092",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 33,
+      "scenario_id": "train_0010",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 34,
+      "scenario_id": "train_0172",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 35,
+      "scenario_id": "train_0129",
+      "mean_reward": 0.5483,
+      "std_reward": 0.5313,
+      "kl": 0.0065,
+      "grad_norm": 1.14736,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 36,
+      "scenario_id": "train_0060",
+      "mean_reward": 0.6515,
+      "std_reward": 0.3253,
+      "kl": 0.00423,
+      "grad_norm": 1.57139,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 37,
+      "scenario_id": "train_0038",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 38,
+      "scenario_id": "train_0143",
+      "mean_reward": -0.1395,
+      "std_reward": 0.0635,
+      "kl": 0.01894,
+      "grad_norm": 2.13404,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 39,
+      "scenario_id": "train_0023",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 40,
+      "scenario_id": "train_0084",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 41,
+      "scenario_id": "train_0125",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 42,
+      "scenario_id": "train_0171",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 43,
+      "scenario_id": "train_0180",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 44,
+      "scenario_id": "train_0046",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 45,
+      "scenario_id": "train_0130",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 46,
+      "scenario_id": "train_0091",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 47,
+      "scenario_id": "train_0132",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 48,
+      "scenario_id": "train_0002",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 49,
+      "scenario_id": "train_0128",
+      "mean_reward": 0.215,
+      "std_reward": 0.4115,
+      "kl": 0.03298,
+      "grad_norm": 2.25698,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 50,
+      "scenario_id": "train_0082",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 51,
+      "scenario_id": "train_0170",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 52,
+      "scenario_id": "train_0089",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 53,
+      "scenario_id": "train_0107",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 54,
+      "scenario_id": "train_0114",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 55,
+      "scenario_id": "train_0133",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 56,
+      "scenario_id": "train_0050",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 57,
+      "scenario_id": "train_0030",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 58,
+      "scenario_id": "train_0094",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 59,
+      "scenario_id": "train_0139",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 60,
+      "scenario_id": "train_0054",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 61,
+      "scenario_id": "train_0011",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 62,
+      "scenario_id": "train_0057",
+      "mean_reward": 0.215,
+      "std_reward": 0.4115,
+      "kl": 0.02669,
+      "grad_norm": 2.02325,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 63,
+      "scenario_id": "train_0006",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 64,
+      "scenario_id": "train_0127",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 65,
+      "scenario_id": "train_0090",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 66,
+      "scenario_id": "train_0131",
+      "mean_reward": 0.215,
+      "std_reward": 0.4115,
+      "kl": 0.03086,
+      "grad_norm": 2.24729,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 67,
+      "scenario_id": "train_0106",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 68,
+      "scenario_id": "train_0179",
+      "mean_reward": 0.506,
+      "std_reward": 0.4115,
+      "kl": 0.00783,
+      "grad_norm": 2.15292,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 69,
+      "scenario_id": "train_0095",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 70,
+      "scenario_id": "train_0048",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 71,
+      "scenario_id": "train_0111",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 72,
+      "scenario_id": "train_0135",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 73,
+      "scenario_id": "train_0068",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 74,
+      "scenario_id": "train_0112",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 75,
+      "scenario_id": "train_0026",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 76,
+      "scenario_id": "train_0110",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 77,
+      "scenario_id": "train_0008",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 78,
+      "scenario_id": "train_0014",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 79,
+      "scenario_id": "train_0101",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 80,
+      "scenario_id": "train_0024",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 81,
+      "scenario_id": "train_0086",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 82,
+      "scenario_id": "train_0028",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 83,
+      "scenario_id": "train_0109",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 84,
+      "scenario_id": "train_0177",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 85,
+      "scenario_id": "train_0053",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 86,
+      "scenario_id": "train_0121",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 87,
+      "scenario_id": "train_0009",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 88,
+      "scenario_id": "train_0165",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 89,
+      "scenario_id": "train_0032",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 90,
+      "scenario_id": "train_0162",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 91,
+      "scenario_id": "train_0047",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 92,
+      "scenario_id": "train_0100",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 93,
+      "scenario_id": "train_0013",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 94,
+      "scenario_id": "train_0020",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 95,
+      "scenario_id": "train_0147",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 96,
+      "scenario_id": "train_0157",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 97,
+      "scenario_id": "train_0108",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 98,
+      "scenario_id": "train_0178",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 99,
+      "scenario_id": "train_0078",
+      "mean_reward": 0.6515,
+      "std_reward": 0.3253,
+      "kl": 0.00375,
+      "grad_norm": 2.31522,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 100,
+      "scenario_id": "train_0031",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 101,
+      "scenario_id": "train_0138",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 102,
+      "scenario_id": "train_0025",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 103,
+      "scenario_id": "train_0040",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 104,
+      "scenario_id": "train_0077",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 105,
+      "scenario_id": "train_0064",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 106,
+      "scenario_id": "train_0148",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 107,
+      "scenario_id": "train_0022",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 108,
+      "scenario_id": "train_0120",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 109,
+      "scenario_id": "train_0099",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 110,
+      "scenario_id": "train_0174",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 111,
+      "scenario_id": "train_0041",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 112,
+      "scenario_id": "train_0116",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 113,
+      "scenario_id": "train_0007",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 114,
+      "scenario_id": "train_0017",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 115,
+      "scenario_id": "train_0065",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 116,
+      "scenario_id": "train_0142",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 117,
+      "scenario_id": "train_0049",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 118,
+      "scenario_id": "train_0061",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 119,
+      "scenario_id": "train_0164",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 120,
+      "scenario_id": "train_0159",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 121,
+      "scenario_id": "train_0093",
+      "mean_reward": -0.203,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 122,
+      "scenario_id": "train_0079",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 123,
+      "scenario_id": "train_0173",
+      "mean_reward": -0.203,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 124,
+      "scenario_id": "train_0161",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 125,
+      "scenario_id": "train_0052",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 126,
+      "scenario_id": "train_0113",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 127,
+      "scenario_id": "train_0169",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 128,
+      "scenario_id": "train_0019",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 129,
+      "scenario_id": "train_0085",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 130,
+      "scenario_id": "train_0126",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 131,
+      "scenario_id": "train_0153",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 132,
+      "scenario_id": "train_0141",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 133,
+      "scenario_id": "train_0154",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 134,
+      "scenario_id": "train_0018",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 135,
+      "scenario_id": "train_0080",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 136,
+      "scenario_id": "train_0016",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 137,
+      "scenario_id": "train_0075",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 138,
+      "scenario_id": "train_0051",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 139,
+      "scenario_id": "train_0058",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 140,
+      "scenario_id": "train_0069",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 141,
+      "scenario_id": "train_0166",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 142,
+      "scenario_id": "train_0123",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 143,
+      "scenario_id": "train_0027",
+      "mean_reward": -0.076,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 144,
+      "scenario_id": "train_0059",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 145,
+      "scenario_id": "train_0067",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 146,
+      "scenario_id": "train_0033",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 147,
+      "scenario_id": "train_0103",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 148,
+      "scenario_id": "train_0083",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 149,
+      "scenario_id": "train_0122",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 150,
+      "scenario_id": "train_0118",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 151,
+      "scenario_id": "train_0066",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 152,
+      "scenario_id": "train_0176",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 153,
+      "scenario_id": "train_0073",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 154,
+      "scenario_id": "train_0144",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 155,
+      "scenario_id": "train_0044",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 156,
+      "scenario_id": "train_0039",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 157,
+      "scenario_id": "train_0146",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 158,
+      "scenario_id": "train_0098",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 159,
+      "scenario_id": "train_0102",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 160,
+      "scenario_id": "train_0088",
+      "mean_reward": -0.576,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 161,
+      "scenario_id": "train_0005",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 162,
+      "scenario_id": "train_0124",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 163,
+      "scenario_id": "train_0156",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 164,
+      "scenario_id": "train_0158",
+      "mean_reward": 0.506,
+      "std_reward": 0.4115,
+      "kl": 0.00788,
+      "grad_norm": 2.94446,
+      "updated": true,
+      "valid_json": 6
+    },
+    {
+      "step": 165,
+      "scenario_id": "train_0145",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 166,
+      "scenario_id": "train_0004",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 167,
+      "scenario_id": "train_0029",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 168,
+      "scenario_id": "train_0063",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 169,
+      "scenario_id": "train_0160",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 170,
+      "scenario_id": "train_0119",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 171,
+      "scenario_id": "train_0137",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 172,
+      "scenario_id": "train_0163",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 173,
+      "scenario_id": "train_0003",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 174,
+      "scenario_id": "train_0015",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 175,
+      "scenario_id": "train_0012",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 176,
+      "scenario_id": "train_0043",
+      "mean_reward": 0.877,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 177,
+      "scenario_id": "train_0155",
+      "mean_reward": -0.123,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 178,
+      "scenario_id": "train_0134",
+      "mean_reward": 0.797,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 179,
+      "scenario_id": "train_0062",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    },
+    {
+      "step": 180,
+      "scenario_id": "train_0150",
+      "mean_reward": 0.924,
+      "std_reward": 0.0,
+      "updated": false,
+      "valid_json": 6
+    }
+  ]
+}

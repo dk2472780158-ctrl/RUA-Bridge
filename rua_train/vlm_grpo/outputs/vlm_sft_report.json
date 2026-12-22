@@ -1,0 +1,51 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "n_train": 180,
+  "n_dev": 54,
+  "n_test_heldout": 60,
+  "sft_train_diag": {
+    "epochs": 1,
+    "optimizer_steps": 105,
+    "epoch_losses": [
+      0.0714
+    ],
+    "elapsed_s": 87.22,
+    "peak_vram_mib": 8176.5
+  },
+  "lora_sft_bal_dev": {
+    "policy": "lora_sft_bal_dev",
+    "n": 54,
+    "success_count": 46,
+    "success_rate": 0.8519,
+    "wilson_95ci": [
+      0.734,
+      0.923
+    ],
+    "slip_recovery": "12/18",
+    "reobserve_rate": 0.037,
+    "high_drop_rate": 0.0,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 15.401,
+    "mean_reward": 0.7083,
+    "format_valid_rate": 1.0,
+    "eval_elapsed_s": 53.38
+  },
+  "lora_sft_bal_test": {
+    "policy": "lora_sft_bal",
+    "n": 60,
+    "success_count": 51,
+    "success_rate": 0.85,
+    "wilson_95ci": [
+      0.7389,
+      0.919
+    ],
+    "slip_recovery": "14/20",
+    "reobserve_rate": 0.0667,
+    "high_drop_rate": 0.05,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 14.645,
+    "mean_reward": 0.6921,
+    "format_valid_rate": 1.0,
+    "eval_elapsed_s": 59.65
+  }
+}

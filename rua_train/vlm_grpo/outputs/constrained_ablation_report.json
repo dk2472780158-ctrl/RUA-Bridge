@@ -1,0 +1,109 @@
+{
+  "constrained_eval_test_heldout": [
+    {
+      "policy": "vlm_frozen_constrained",
+      "n": 60,
+      "success_count": 40,
+      "success_rate": 0.6667,
+      "wilson_95ci": [
+        0.5406,
+        0.7727
+      ],
+      "slip_recovery": "20/20",
+      "reobserve_rate": 1.0,
+      "high_drop_rate": 0.3333,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 18.85,
+      "mean_reward": 0.143,
+      "eval_s": 37.3
+    },
+    {
+      "policy": "vlm_lora_sft_constrained",
+      "n": 60,
+      "success_count": 52,
+      "success_rate": 0.8667,
+      "wilson_95ci": [
+        0.7583,
+        0.9309
+      ],
+      "slip_recovery": "14/20",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.0333,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.643,
+      "mean_reward": 0.7271,
+      "eval_s": 32.4
+    },
+    {
+      "policy": "vlm_lora_sft_extra_constrained",
+      "n": 60,
+      "success_count": 52,
+      "success_rate": 0.8667,
+      "wilson_95ci": [
+        0.7583,
+        0.9309
+      ],
+      "slip_recovery": "14/20",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.0333,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.761,
+      "mean_reward": 0.7248,
+      "eval_s": 35.0
+    },
+    {
+      "policy": "vlm_sft_rb_grpo_constrained",
+      "n": 60,
+      "success_count": 50,
+      "success_rate": 0.8333,
+      "wilson_95ci": [
+        0.7197,
+        0.9069
+      ],
+      "slip_recovery": "14/20",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.0667,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.487,
+      "mean_reward": 0.6803,
+      "eval_s": 32.1
+    },
+    {
+      "policy": "vlm_zero_sft_rb_grpo_constrained",
+      "n": 60,
+      "success_count": 40,
+      "success_rate": 0.6667,
+      "wilson_95ci": [
+        0.5406,
+        0.7727
+      ],
+      "slip_recovery": "0/20",
+      "reobserve_rate": 0.6667,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.783,
+      "mean_reward": 0.441,
+      "eval_s": 41.8
+    }
+  ],
+  "paired_bootstrap": {
+    "rb_grpo_vs_sft_reward": {
+      "n": 60,
+      "diff_mean": -0.0469,
+      "ci_low": -0.1203,
+      "ci_high": 0.0024
+    },
+    "rb_grpo_vs_sft_success": {
+      "n": 60,
+      "diff_mean": -0.0333,
+      "ci_low": -0.0833,
+      "ci_high": 0.0
+    },
+    "rb_grpo_vs_sft_extra_reward": {
+      "n": 60,
+      "diff_mean": -0.0445,
+      "ci_low": -0.1187,
+      "ci_high": 0.0055
+    }
+  }
+}

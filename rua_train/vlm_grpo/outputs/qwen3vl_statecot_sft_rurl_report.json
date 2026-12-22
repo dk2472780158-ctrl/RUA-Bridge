@@ -1,0 +1,44 @@
+{
+  "run_name": "qwen3vl_statecot_sft_rurl",
+  "mode": "rurl",
+  "init_ckpt": "rua_train/vlm_grpo/outputs/lora_sft",
+  "opt_steps": 64,
+  "peak_vram_mib": 7334.9,
+  "elapsed_s": 638.5,
+  "dev": {
+    "policy": "qwen3vl_statecot_sft_rurl_dev",
+    "n": 54,
+    "success_count": 48,
+    "success_rate": 0.8889,
+    "wilson_95ci": [
+      0.7781,
+      0.9481
+    ],
+    "slip_recovery": "12/18",
+    "reobserve_rate": 0.0,
+    "high_drop_rate": 0.0,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 15.041,
+    "mean_reward": 0.7581,
+    "format_valid_rate": 1.0,
+    "eval_s": 51.6
+  },
+  "test_heldout": {
+    "policy": "qwen3vl_statecot_sft_rurl",
+    "n": 60,
+    "success_count": 52,
+    "success_rate": 0.8667,
+    "wilson_95ci": [
+      0.7583,
+      0.9309
+    ],
+    "slip_recovery": "14/20",
+    "reobserve_rate": 0.0,
+    "high_drop_rate": 0.0333,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 14.722,
+    "mean_reward": 0.7256,
+    "format_valid_rate": 1.0,
+    "eval_s": 56.8
+  }
+}

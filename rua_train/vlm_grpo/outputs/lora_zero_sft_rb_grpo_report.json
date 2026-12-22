@@ -1,0 +1,97 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "run_name": "lora_zero_sft_rb_grpo",
+  "from_base": true,
+  "train_diag": {
+    "epochs": 1,
+    "items_per_epoch": 355,
+    "opt_steps": 60,
+    "nonzero_variance_frac": 1.0,
+    "param_delta_l2": 5.77826,
+    "peak_vram_mib": 7405.9,
+    "elapsed_s": 734.24,
+    "epoch_logs": [
+      {
+        "epoch": 1,
+        "mean_exp_reward": 0.5099,
+        "mean_opt_prob": 0.3723,
+        "opt_steps": 60,
+        "elapsed_s": 565.5
+      }
+    ]
+  },
+  "dev": {
+    "policy": "lora_zero_sft_rb_grpo_dev",
+    "n": 54,
+    "success_count": 36,
+    "success_rate": 0.6667,
+    "wilson_95ci": [
+      0.5336,
+      0.7776
+    ],
+    "slip_recovery": "0/18",
+    "reobserve_rate": 1.0,
+    "high_drop_rate": 0.0,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 13.725,
+    "mean_reward": 0.4122,
+    "format_valid_rate": 0.0,
+    "eval_elapsed_s": 80.03
+  },
+  "test_heldout": {
+    "policy": "lora_zero_sft_rb_grpo",
+    "n": 60,
+    "success_count": 40,
+    "success_rate": 0.6667,
+    "wilson_95ci": [
+      0.5406,
+      0.7727
+    ],
+    "slip_recovery": "0/20",
+    "reobserve_rate": 1.0,
+    "high_drop_rate": 0.0,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 13.283,
+    "mean_reward": 0.421,
+    "format_valid_rate": 0.0,
+    "eval_elapsed_s": 88.39
+  },
+  "paired_bootstrap": {
+    "vs_sft_reward": {
+      "n": 60,
+      "diff_mean": -0.3061,
+      "ci_low": -0.4184,
+      "ci_high": -0.1881
+    },
+    "vs_sft_success": {
+      "n": 60,
+      "diff_mean": -0.2,
+      "ci_low": -0.3167,
+      "ci_high": -0.0833
+    },
+    "vs_sft_extra_reward": {
+      "n": 60,
+      "diff_mean": -0.3046,
+      "ci_low": -0.4169,
+      "ci_high": -0.1865
+    },
+    "vs_sft_extra_success": {
+      "n": 60,
+      "diff_mean": -0.2,
+      "ci_low": -0.3167,
+      "ci_high": -0.0833
+    },
+    "vs_zeroshot_reward": {
+      "n": 60,
+      "diff_mean": 0.278,
+      "ci_low": 0.0343,
+      "ci_high": 0.5551
+    },
+    "vs_zeroshot_success": {
+      "n": 60,
+      "diff_mean": 0.0,
+      "ci_low": -0.2,
+      "ci_high": 0.2167
+    }
+  }
+}

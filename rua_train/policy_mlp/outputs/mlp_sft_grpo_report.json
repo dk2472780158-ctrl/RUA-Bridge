@@ -1,0 +1,924 @@
+{
+  "device": "cuda",
+  "n_train": 180,
+  "n_dev": 54,
+  "n_test_heldout_axis170": 60,
+  "test_rule_baselines": [
+    {
+      "policy": "rule_direct_switch",
+      "n": 60,
+      "success_count": 20,
+      "success_rate": 0.3333,
+      "wilson_95ci": [
+        0.2273,
+        0.4594
+      ],
+      "slip_recovery": "0/20",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.3333,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 12.3,
+      "mean_reward": 0.0907
+    },
+    {
+      "policy": "rule_reuse",
+      "n": 60,
+      "success_count": 52,
+      "success_rate": 0.8667,
+      "wilson_95ci": [
+        0.7583,
+        0.9309
+      ],
+      "slip_recovery": "12/20",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.745,
+      "mean_reward": 0.7418
+    },
+    {
+      "policy": "rule_always_reobserve",
+      "n": 60,
+      "success_count": 60,
+      "success_rate": 1.0,
+      "wilson_95ci": [
+        0.9398,
+        1.0
+      ],
+      "slip_recovery": "20/20",
+      "reobserve_rate": 1.0,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 15.4,
+      "mean_reward": 0.712
+    },
+    {
+      "policy": "rule_handcoded_active",
+      "n": 60,
+      "success_count": 56,
+      "success_rate": 0.9333,
+      "wilson_95ci": [
+        0.8407,
+        0.9738
+      ],
+      "slip_recovery": "16/20",
+      "reobserve_rate": 0.4,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 15.013,
+      "mean_reward": 0.7431
+    }
+  ],
+  "test_neural_models_multiseed": [
+    {
+      "policy": "mlp_sft",
+      "n": 300,
+      "success_count": 283,
+      "success_rate": 0.9433,
+      "wilson_95ci": [
+        0.9111,
+        0.9643
+      ],
+      "slip_recovery": "86/100",
+      "reobserve_rate": 0.12,
+      "high_drop_rate": 0.01,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.904,
+      "mean_reward": 0.7923,
+      "seeds": 5,
+      "per_seed_success": [
+        0.95,
+        0.9167,
+        0.9667,
+        0.95,
+        0.9333
+      ],
+      "per_seed_reward": [
+        0.8018,
+        0.7585,
+        0.8138,
+        0.8069,
+        0.7802
+      ]
+    },
+    {
+      "policy": "mlp_sft_extra",
+      "n": 300,
+      "success_count": 287,
+      "success_rate": 0.9567,
+      "wilson_95ci": [
+        0.9273,
+        0.9745
+      ],
+      "slip_recovery": "92/100",
+      "reobserve_rate": 0.1167,
+      "high_drop_rate": 0.0167,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 15.057,
+      "mean_reward": 0.7997,
+      "seeds": 5,
+      "per_seed_success": [
+        0.95,
+        0.9333,
+        0.9667,
+        0.9667,
+        0.9667
+      ],
+      "per_seed_reward": [
+        0.7947,
+        0.7853,
+        0.8046,
+        0.8093,
+        0.8046
+      ]
+    },
+    {
+      "policy": "mlp_sft_grpo",
+      "n": 300,
+      "success_count": 286,
+      "success_rate": 0.9533,
+      "wilson_95ci": [
+        0.9232,
+        0.972
+      ],
+      "slip_recovery": "87/100",
+      "reobserve_rate": 0.1033,
+      "high_drop_rate": 0.0033,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.953,
+      "mean_reward": 0.8071,
+      "seeds": 5,
+      "per_seed_success": [
+        0.9667,
+        0.9333,
+        0.9667,
+        0.95,
+        0.95
+      ],
+      "per_seed_reward": [
+        0.8189,
+        0.7853,
+        0.8189,
+        0.8062,
+        0.8062
+      ]
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 11,
+      "dev": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0926,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.046,
+          "mean_reward": 0.7626
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0926,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.046,
+          "mean_reward": 0.7626
+        }
+      },
+      "test": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 60,
+          "success_count": 57,
+          "success_rate": 0.95,
+          "wilson_95ci": [
+            0.863,
+            0.9829
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.1333,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.909,
+          "mean_reward": 0.8018
+        },
+        "mlp_sft_extra": {
+          "policy": "mlp_sft_extra",
+          "n": 60,
+          "success_count": 57,
+          "success_rate": 0.95,
+          "wilson_95ci": [
+            0.863,
+            0.9829
+          ],
+          "slip_recovery": "18/20",
+          "reobserve_rate": 0.1167,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.972,
+          "mean_reward": 0.7947
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 60,
+          "success_count": 58,
+          "success_rate": 0.9667,
+          "wilson_95ci": [
+            0.8864,
+            0.9908
+          ],
+          "slip_recovery": "18/20",
+          "reobserve_rate": 0.1167,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.012,
+          "mean_reward": 0.8189
+        }
+      },
+      "grpo_diag": {
+        "param_delta_l2": 1.42274,
+        "steps": 160,
+        "logs": [
+          {
+            "step": 1,
+            "mean_reward": 0.783,
+            "mean_group_std": 0.1311,
+            "nonzero_var_frac": 0.5556,
+            "kl": 0.0,
+            "grad_norm": 2.48683
+          },
+          {
+            "step": 40,
+            "mean_reward": 0.7771,
+            "mean_group_std": 0.1476,
+            "nonzero_var_frac": 0.5722,
+            "kl": 2.59201,
+            "grad_norm": 0.93173
+          },
+          {
+            "step": 80,
+            "mean_reward": 0.7758,
+            "mean_group_std": 0.1438,
+            "nonzero_var_frac": 0.5778,
+            "kl": 2.93592,
+            "grad_norm": 1.88959
+          },
+          {
+            "step": 120,
+            "mean_reward": 0.7758,
+            "mean_group_std": 0.139,
+            "nonzero_var_frac": 0.5167,
+            "kl": 3.31542,
+            "grad_norm": 6.38359
+          },
+          {
+            "step": 160,
+            "mean_reward": 0.7777,
+            "mean_group_std": 0.1376,
+            "nonzero_var_frac": 0.5222,
+            "kl": 2.9521,
+            "grad_norm": 2.52852
+          }
+        ]
+      },
+      "paired_grpo_vs_handcoded_reward": {
+        "n": 60,
+        "diff_mean": 0.0759,
+        "ci_low": 0.0142,
+        "ci_high": 0.1474
+      },
+      "paired_grpo_vs_handcoded_success": {
+        "n": 60,
+        "diff_mean": 0.0333,
+        "ci_low": -0.05,
+        "ci_high": 0.1167
+      },
+      "paired_grpo_vs_sft_reward": {
+        "n": 60,
+        "diff_mean": 0.0171,
+        "ci_low": 0.0,
+        "ci_high": 0.0462
+      }
+    },
+    {
+      "seed": 23,
+      "dev": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0741,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.043,
+          "mean_reward": 0.7654
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0556,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.039,
+          "mean_reward": 0.7683
+        }
+      },
+      "test": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 60,
+          "success_count": 55,
+          "success_rate": 0.9167,
+          "wilson_95ci": [
+            0.8193,
+            0.9639
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.1,
+          "high_drop_rate": 0.0333,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.824,
+          "mean_reward": 0.7585
+        },
+        "mlp_sft_extra": {
+          "policy": "mlp_sft_extra",
+          "n": 60,
+          "success_count": 56,
+          "success_rate": 0.9333,
+          "wilson_95ci": [
+            0.8407,
+            0.9738
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.0833,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.86,
+          "mean_reward": 0.7853
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 60,
+          "success_count": 56,
+          "success_rate": 0.9333,
+          "wilson_95ci": [
+            0.8407,
+            0.9738
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.0833,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.86,
+          "mean_reward": 0.7853
+        }
+      },
+      "grpo_diag": {
+        "param_delta_l2": 1.46931,
+        "steps": 160,
+        "logs": [
+          {
+            "step": 1,
+            "mean_reward": 0.7686,
+            "mean_group_std": 0.1703,
+            "nonzero_var_frac": 0.5833,
+            "kl": 0.0,
+            "grad_norm": 2.18515
+          },
+          {
+            "step": 40,
+            "mean_reward": 0.7771,
+            "mean_group_std": 0.142,
+            "nonzero_var_frac": 0.5667,
+            "kl": 3.48458,
+            "grad_norm": 8.95967
+          },
+          {
+            "step": 80,
+            "mean_reward": 0.7577,
+            "mean_group_std": 0.1696,
+            "nonzero_var_frac": 0.5889,
+            "kl": 3.53907,
+            "grad_norm": 2.15004
+          },
+          {
+            "step": 120,
+            "mean_reward": 0.7783,
+            "mean_group_std": 0.1404,
+            "nonzero_var_frac": 0.5389,
+            "kl": 3.0952,
+            "grad_norm": 12.49264
+          },
+          {
+            "step": 160,
+            "mean_reward": 0.7836,
+            "mean_group_std": 0.1345,
+            "nonzero_var_frac": 0.5333,
+            "kl": 2.07671,
+            "grad_norm": 0.77127
+          }
+        ]
+      },
+      "paired_grpo_vs_handcoded_reward": {
+        "n": 60,
+        "diff_mean": 0.0422,
+        "ci_low": -0.0461,
+        "ci_high": 0.1242
+      },
+      "paired_grpo_vs_handcoded_success": {
+        "n": 60,
+        "diff_mean": 0.0,
+        "ci_low": -0.1,
+        "ci_high": 0.1
+      },
+      "paired_grpo_vs_sft_reward": {
+        "n": 60,
+        "diff_mean": 0.0268,
+        "ci_low": 0.0,
+        "ci_high": 0.0778
+      }
+    },
+    {
+      "seed": 37,
+      "dev": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.1111,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.05,
+          "mean_reward": 0.7597
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0556,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.039,
+          "mean_reward": 0.7683
+        }
+      },
+      "test": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 60,
+          "success_count": 58,
+          "success_rate": 0.9667,
+          "wilson_95ci": [
+            0.8864,
+            0.9908
+          ],
+          "slip_recovery": "18/20",
+          "reobserve_rate": 0.15,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.018,
+          "mean_reward": 0.8138
+        },
+        "mlp_sft_extra": {
+          "policy": "mlp_sft_extra",
+          "n": 60,
+          "success_count": 58,
+          "success_rate": 0.9667,
+          "wilson_95ci": [
+            0.8864,
+            0.9908
+          ],
+          "slip_recovery": "19/20",
+          "reobserve_rate": 0.1333,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.188,
+          "mean_reward": 0.8046
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 60,
+          "success_count": 58,
+          "success_rate": 0.9667,
+          "wilson_95ci": [
+            0.8864,
+            0.9908
+          ],
+          "slip_recovery": "18/20",
+          "reobserve_rate": 0.1167,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.012,
+          "mean_reward": 0.8189
+        }
+      },
+      "grpo_diag": {
+        "param_delta_l2": 1.43928,
+        "steps": 160,
+        "logs": [
+          {
+            "step": 1,
+            "mean_reward": 0.7645,
+            "mean_group_std": 0.164,
+            "nonzero_var_frac": 0.5556,
+            "kl": 0.0,
+            "grad_norm": 2.35298
+          },
+          {
+            "step": 40,
+            "mean_reward": 0.774,
+            "mean_group_std": 0.1505,
+            "nonzero_var_frac": 0.5611,
+            "kl": 2.64098,
+            "grad_norm": 1.81776
+          },
+          {
+            "step": 80,
+            "mean_reward": 0.7744,
+            "mean_group_std": 0.1551,
+            "nonzero_var_frac": 0.5722,
+            "kl": 2.7305,
+            "grad_norm": 1.69659
+          },
+          {
+            "step": 120,
+            "mean_reward": 0.7722,
+            "mean_group_std": 0.1414,
+            "nonzero_var_frac": 0.5833,
+            "kl": 4.6481,
+            "grad_norm": 26.09616
+          },
+          {
+            "step": 160,
+            "mean_reward": 0.7784,
+            "mean_group_std": 0.1532,
+            "nonzero_var_frac": 0.6167,
+            "kl": 3.04874,
+            "grad_norm": 1.84107
+          }
+        ]
+      },
+      "paired_grpo_vs_handcoded_reward": {
+        "n": 60,
+        "diff_mean": 0.0759,
+        "ci_low": 0.0142,
+        "ci_high": 0.1474
+      },
+      "paired_grpo_vs_handcoded_success": {
+        "n": 60,
+        "diff_mean": 0.0333,
+        "ci_low": -0.05,
+        "ci_high": 0.1167
+      },
+      "paired_grpo_vs_sft_reward": {
+        "n": 60,
+        "diff_mean": 0.0051,
+        "ci_low": 0.0,
+        "ci_high": 0.0128
+      }
+    },
+    {
+      "seed": 51,
+      "dev": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.1111,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.05,
+          "mean_reward": 0.7597
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0741,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.043,
+          "mean_reward": 0.7654
+        }
+      },
+      "test": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 60,
+          "success_count": 57,
+          "success_rate": 0.95,
+          "wilson_95ci": [
+            0.863,
+            0.9829
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.1,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.902,
+          "mean_reward": 0.8069
+        },
+        "mlp_sft_extra": {
+          "policy": "mlp_sft_extra",
+          "n": 60,
+          "success_count": 58,
+          "success_rate": 0.9667,
+          "wilson_95ci": [
+            0.8864,
+            0.9908
+          ],
+          "slip_recovery": "19/20",
+          "reobserve_rate": 0.1167,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.078,
+          "mean_reward": 0.8093
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 60,
+          "success_count": 57,
+          "success_rate": 0.95,
+          "wilson_95ci": [
+            0.863,
+            0.9829
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.1,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.942,
+          "mean_reward": 0.8062
+        }
+      },
+      "grpo_diag": {
+        "param_delta_l2": 1.53513,
+        "steps": 160,
+        "logs": [
+          {
+            "step": 1,
+            "mean_reward": 0.7569,
+            "mean_group_std": 0.1774,
+            "nonzero_var_frac": 0.6222,
+            "kl": 0.0,
+            "grad_norm": 3.48108
+          },
+          {
+            "step": 40,
+            "mean_reward": 0.7681,
+            "mean_group_std": 0.1655,
+            "nonzero_var_frac": 0.6056,
+            "kl": 2.35401,
+            "grad_norm": 7.57114
+          },
+          {
+            "step": 80,
+            "mean_reward": 0.7702,
+            "mean_group_std": 0.1582,
+            "nonzero_var_frac": 0.6,
+            "kl": 3.06543,
+            "grad_norm": 1.20545
+          },
+          {
+            "step": 120,
+            "mean_reward": 0.7804,
+            "mean_group_std": 0.1407,
+            "nonzero_var_frac": 0.5333,
+            "kl": 2.09142,
+            "grad_norm": 1.6557
+          },
+          {
+            "step": 160,
+            "mean_reward": 0.7757,
+            "mean_group_std": 0.1544,
+            "nonzero_var_frac": 0.6056,
+            "kl": 2.72138,
+            "grad_norm": 1.51848
+          }
+        ]
+      },
+      "paired_grpo_vs_handcoded_reward": {
+        "n": 60,
+        "diff_mean": 0.0631,
+        "ci_low": -0.0086,
+        "ci_high": 0.1388
+      },
+      "paired_grpo_vs_handcoded_success": {
+        "n": 60,
+        "diff_mean": 0.0167,
+        "ci_low": -0.0667,
+        "ci_high": 0.1004
+      },
+      "paired_grpo_vs_sft_reward": {
+        "n": 60,
+        "diff_mean": -0.0008,
+        "ci_low": -0.0085,
+        "ci_high": 0.0069
+      }
+    },
+    {
+      "seed": 71,
+      "dev": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 54,
+          "success_count": 48,
+          "success_rate": 0.8889,
+          "wilson_95ci": [
+            0.7781,
+            0.9481
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0741,
+          "high_drop_rate": 0.0185,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.999,
+          "mean_reward": 0.7385
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 54,
+          "success_count": 49,
+          "success_rate": 0.9074,
+          "wilson_95ci": [
+            0.8009,
+            0.9598
+          ],
+          "slip_recovery": "13/18",
+          "reobserve_rate": 0.0741,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.043,
+          "mean_reward": 0.7654
+        }
+      },
+      "test": {
+        "mlp_sft": {
+          "policy": "mlp_sft",
+          "n": 60,
+          "success_count": 56,
+          "success_rate": 0.9333,
+          "wilson_95ci": [
+            0.8407,
+            0.9738
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.1167,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.867,
+          "mean_reward": 0.7802
+        },
+        "mlp_sft_extra": {
+          "policy": "mlp_sft_extra",
+          "n": 60,
+          "success_count": 58,
+          "success_rate": 0.9667,
+          "wilson_95ci": [
+            0.8864,
+            0.9908
+          ],
+          "slip_recovery": "19/20",
+          "reobserve_rate": 0.1333,
+          "high_drop_rate": 0.0167,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 15.188,
+          "mean_reward": 0.8046
+        },
+        "mlp_sft_grpo": {
+          "policy": "mlp_sft_grpo",
+          "n": 60,
+          "success_count": 57,
+          "success_rate": 0.95,
+          "wilson_95ci": [
+            0.863,
+            0.9829
+          ],
+          "slip_recovery": "17/20",
+          "reobserve_rate": 0.1,
+          "high_drop_rate": 0.0,
+          "self_contact_rate": 0.0,
+          "mean_duration_s": 14.942,
+          "mean_reward": 0.8062
+        }
+      },
+      "grpo_diag": {
+        "param_delta_l2": 1.39298,
+        "steps": 160,
+        "logs": [
+          {
+            "step": 1,
+            "mean_reward": 0.7609,
+            "mean_group_std": 0.1662,
+            "nonzero_var_frac": 0.5833,
+            "kl": 0.0,
+            "grad_norm": 3.34816
+          },
+          {
+            "step": 40,
+            "mean_reward": 0.7789,
+            "mean_group_std": 0.1499,
+            "nonzero_var_frac": 0.55,
+            "kl": 1.89277,
+            "grad_norm": 1.36867
+          },
+          {
+            "step": 80,
+            "mean_reward": 0.7742,
+            "mean_group_std": 0.1593,
+            "nonzero_var_frac": 0.6278,
+            "kl": 3.32395,
+            "grad_norm": 0.96813
+          },
+          {
+            "step": 120,
+            "mean_reward": 0.7656,
+            "mean_group_std": 0.1649,
+            "nonzero_var_frac": 0.5833,
+            "kl": 2.88627,
+            "grad_norm": 0.89971
+          },
+          {
+            "step": 160,
+            "mean_reward": 0.7717,
+            "mean_group_std": 0.1691,
+            "nonzero_var_frac": 0.6222,
+            "kl": 2.47205,
+            "grad_norm": 1.54865
+          }
+        ]
+      },
+      "paired_grpo_vs_handcoded_reward": {
+        "n": 60,
+        "diff_mean": 0.0631,
+        "ci_low": -0.0086,
+        "ci_high": 0.1388
+      },
+      "paired_grpo_vs_handcoded_success": {
+        "n": 60,
+        "diff_mean": 0.0167,
+        "ci_low": -0.0667,
+        "ci_high": 0.1004
+      },
+      "paired_grpo_vs_sft_reward": {
+        "n": 60,
+        "diff_mean": 0.026,
+        "ci_low": -0.0016,
+        "ci_high": 0.0778
+      }
+    }
+  ]
+}

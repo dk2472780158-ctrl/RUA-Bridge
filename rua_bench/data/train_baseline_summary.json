@@ -1,0 +1,99 @@
+{
+  "split": "train",
+  "n_scenarios": 180,
+  "elapsed_s": 247.32,
+  "baselines": [
+    {
+      "policy": "rule_direct_switch",
+      "n": 180,
+      "success_count": 60,
+      "success_rate": 0.3333,
+      "wilson_95ci": [
+        0.2686,
+        0.405
+      ],
+      "slip_recovery": "0/60",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.3333,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 12.3,
+      "mean_reward": 0.0907
+    },
+    {
+      "policy": "rule_reuse",
+      "n": 180,
+      "success_count": 157,
+      "success_rate": 0.8722,
+      "wilson_95ci": [
+        0.8156,
+        0.9133
+      ],
+      "slip_recovery": "37/60",
+      "reobserve_rate": 0.0,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 14.808,
+      "mean_reward": 0.7461
+    },
+    {
+      "policy": "rule_always_reobserve",
+      "n": 180,
+      "success_count": 180,
+      "success_rate": 1.0,
+      "wilson_95ci": [
+        0.9791,
+        1.0
+      ],
+      "slip_recovery": "60/60",
+      "reobserve_rate": 1.0,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 15.4,
+      "mean_reward": 0.712
+    },
+    {
+      "policy": "rule_handcoded_active",
+      "n": 180,
+      "success_count": 169,
+      "success_rate": 0.9389,
+      "wilson_95ci": [
+        0.8939,
+        0.9655
+      ],
+      "slip_recovery": "49/60",
+      "reobserve_rate": 0.4,
+      "high_drop_rate": 0.0,
+      "self_contact_rate": 0.0,
+      "mean_duration_s": 15.102,
+      "mean_reward": 0.7468
+    }
+  ],
+  "paired_diff_active_vs_always_reward": {
+    "n": 180,
+    "diff_mean": 0.0348,
+    "ci_low": 0.0012,
+    "ci_high": 0.0644
+  },
+  "paired_diff_active_vs_reuse_success": {
+    "n": 180,
+    "diff_mean": 0.0667,
+    "ci_low": 0.0333,
+    "ci_high": 0.1056
+  },
+  "oracle_upperbound": {
+    "policy": "oracle_upperbound",
+    "n": 180,
+    "success_count": 180,
+    "success_rate": 1.0,
+    "wilson_95ci": [
+      0.9791,
+      1.0
+    ],
+    "slip_recovery": "60/60",
+    "reobserve_rate": 0.1056,
+    "high_drop_rate": 0.0,
+    "self_contact_rate": 0.0,
+    "mean_duration_s": 15.221,
+    "mean_reward": 0.8497
+  }
+}

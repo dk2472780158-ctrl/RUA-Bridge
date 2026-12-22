@@ -1,0 +1,18 @@
+{
+  "policy": "vlm_frozen_zeroshot",
+  "n": 60,
+  "success_count": 40,
+  "success_rate": 0.6667,
+  "wilson_95ci": [
+    0.5406,
+    0.7727
+  ],
+  "slip_recovery": "20/20",
+  "reobserve_rate": 1.0,
+  "high_drop_rate": 0.3333,
+  "self_contact_rate": 0.0,
+  "mean_duration_s": 18.85,
+  "mean_reward": 0.143,
+  "format_valid_rate": 1.0,
+  "eval_elapsed_s": 72.29
+}
