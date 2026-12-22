@@ -5,10 +5,10 @@ import xml.etree.ElementTree as ET
 from switch_bench import Bench, WORK, mj
 from table_fit import fit,CORNERS
 
-XY_MM={'blue_block':(220,-130),'red_block':(190,0),'green_block':(160,120),'white_tray':(330,0)}
-
 TRAY=json.loads(Path(__file__).with_name('tray_dimensions.json').read_text())
-# Anchor and orientation remain assumptions. Fit only the relative cube positions.
+# Collinear hypothesis: the near long edge is normal to the base-to-red ray.
+XY_MM={'red_block':(TRAY['base_to_red_center_mm'],0),
+       'white_tray':(TRAY['base_to_near_outer_edge_mm']+5*TRAY['reported']['width'],0)}
 cx,cy=XY_MM['red_block']
 for key,(u,v) in zip(('red_block','blue_block','green_block'),fit(CORNERS)['red_blue_green']):
     edge=TRAY['approx_cube_edge_mm']
@@ -71,10 +71,10 @@ if __name__=='__main__':
             try:
                 r,_=run(b,color,t)
             except ValueError as exc:
-                if str(exc)!='仿真控制量超出范围': raise
+                if str(exc) not in ('仿真控制量超出范围','抓取姿态求解未收敛'): raise
                 r=dict(target=color,switch_s=t,success=False,blocked=str(exc))
             r['tilt_rad']=tilt
             rows.append(r)
         print(round(math.degrees(tilt),1),sum(r['success'] for r in rows[-9:]),'of 9')
     report=dict(calibrated=False,tray=TRAY,xy_mm=XY_MM,scene=b.digest,mujoco=mj.__version__,dt=b.dt,rows=rows)
-    (b.folder.parent/'M2-05-cubes.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    (b.folder.parent/'M2-05-near-edge.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')

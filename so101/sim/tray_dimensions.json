@@ -1,5 +1,7 @@
 {
   "reported": {"length": 17, "width": 9, "height": 4},
+  "base_to_red_center_mm": 170,
+  "base_to_near_outer_edge_mm": 210,
   "assumed_unit": "cm",
   "assumed_reference": "outer rim",
   "assumed_long_axis": "Y",

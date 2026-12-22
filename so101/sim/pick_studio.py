@@ -86,12 +86,14 @@ class Studio:
         self.current=(title,args)
         caption='原布局  /  侧前方放盒'
         if isinstance(self.b,Front):
-            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  盒 170 × 90 × 40 mm，块约 40 mm，位置粗估'
+            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  红块中心 17 cm，盒近边 21 cm，假设共线'
         self.caption.config(text=caption)
         self.stop()
         r,self.frames=run(self.b,*args)
         self.slider.configure(to=len(self.frames)-1)
         self.report.config(text=f"{title}\n本次仿真   {'通过' if r['success'] else '失败'}\n目标双指抬升   {r['dual_lift_s']:.3f} s\n目标稳定入盒   {r['stable_s']:.3f} s\n指尖碰桌   {'有' if r['finger_desk'] else '无'}")
+        if 'finger_wall_phases' in r:
+            self.report.config(text=self.report.cget('text')+'\n指尖碰盒壁   '+('有' if r['finger_wall_phases'] else '无'))
         self.seek(0)
         self.toggle()
 

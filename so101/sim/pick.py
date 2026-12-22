@@ -24,6 +24,9 @@ def pose(m,x,y,z,grip=.6,tilt=0):
         q[:5]+=np.linalg.solve(np.vstack([J[:,:5],[0,1,1,1,0],[-1,0,0,0,1]]),err)
     else:
         raise ValueError("抓取姿态求解未收敛")
+    # Canonicalize equivalent revolutions before applying actuator limits.
+    if np.any(np.abs(q[:5])>np.pi):
+        q[:5]=np.arctan2(np.sin(q[:5]),np.cos(q[:5]))
     return q
 
 def waypoints(b,color,close):
@@ -33,6 +36,8 @@ def waypoints(b,color,close):
     front=hasattr(b,"tilt")
     delta=m.geom(color).size[0]-.015
     wide=.6+36*delta
+    # Keep the moving jaw inside the 20 mm gap before the near tray wall.
+    if front and color=="red": wide=.53
     top_z=.065+delta
     top=pose(m,x,y,top_z,wide,tilt=max(.12,b.tilt) if front else (.31 if green else .10))
     low=pose(m,x,y,.017+delta,wide,tilt=b.tilt if front else (.14 if green else 0))
@@ -87,6 +92,7 @@ def run(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
     frames=[]
     rim_gap=None
     wall_touch=False
+    finger_wall=set()
     walls={m.geom(k).id for k in ('x1','x-1','y1','y-1')}
     lip=m.geom('x1').pos[2]+m.geom('x1').size[2]
     inner=opening(m)
@@ -116,6 +122,7 @@ def run(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
             for contact in d.contact:
                 if contact.efc_address<0: continue
                 pair=set(contact.geom.tolist())
+                if walls & pair and fingers & pair: finger_wall.add(name)
                 if cube in pair: contacts.update(fingers & pair)
                 if name in ('转运','盒上') and walls & pair and (cube in pair or fingers & pair):
                     wall_touch=True
@@ -145,9 +152,9 @@ def run(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
                 finger_desk=hit,limit_excess_rad=over,
                 success=bool(best*dt>=.2 and ticks*dt>=HOLD and not hit and over==0))
     if hasattr(b,'tilt'):
-        result.update(transfer_wall_touch=wall_touch,
+        result.update(finger_wall_phases=sorted(finger_wall),transfer_wall_touch=wall_touch,
                       transfer_aabb_gap_mm=None if rim_gap is None else round(1000*rim_gap,2))
-        result['success']=result['success'] and not wall_touch
+        result['success']=result['success'] and not wall_touch and not finger_wall
     return result,frames
 
 if __name__=='__main__':

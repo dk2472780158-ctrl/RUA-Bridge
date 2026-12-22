@@ -1,10 +1,8 @@
 {
-  "reported_mm": [
-    170,
-    210
-  ],
-  "assumed_reference": "base axis to centers",
-  "same_ray_clearance_mm": -25.0,
+  "red_center_mm": 170,
+  "near_edge_mm": 210,
+  "estimated_tray_center_mm": 255.0,
+  "same_ray_clearance_mm": 20.0,
   "photo_center_distance_mm": 122,
   "photo_rim_edges_mm": [
     166,
@@ -12,6 +10,7 @@
     172,
     111
   ],
-  "implied_angle_deg": 35,
-  "applied_to_simulation": false
+  "implied_angle_deg": 24,
+  "applied_to_simulation": true,
+  "collinear_assumption": true
 }
