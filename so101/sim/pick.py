@@ -30,13 +30,14 @@ def waypoints(b,color,close):
     m=b.m
     x,y=b.pos[color][:2]
     green=color=='green'
-    top=pose(m,x,y,.065,tilt=.31 if green else .10)
-    low=pose(m,x,y,.017,tilt=.14 if green else 0)
+    front=hasattr(b,"tilt")
+    top=pose(m,x,y,.065,tilt=b.tilt if front else (.31 if green else .10))
+    low=pose(m,x,y,.017,tilt=b.tilt if front else (.14 if green else 0))
     pin=low.copy()
     pin[5]=close
     lift=top.copy()
     lift[5]=close
-    end=pose(m,.235,.196,.092,close,tilt=.34)
+    end=pose(m,*b.drop,.092,close,tilt=.40) if front else pose(m,.235,.196,.092,close,tilt=.34)
     release=end.copy()
     release[5]=.65
     return [('接近',1.4,top),('对准',.25,top),('下降',.85,low),('稳定',.3,low),

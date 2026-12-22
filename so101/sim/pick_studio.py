@@ -1,5 +1,6 @@
 """Replay complete physics runs. No device connections."""
 import time
+from front import Front,front_camera
 import tkinter as tk
 from tkinter import ttk
 from PIL import Image,ImageTk
@@ -13,17 +14,24 @@ def camera():
     return cam
 
 class Studio:
-    def __init__(self,root):
+    def __init__(self,root,front=False):
         self.root=root
-        self.b=Bench()
+        self.b=Front() if front else Bench()
         self.d=self.b.reset()
         self.renderer=mj.Renderer(self.b.m,400,600)
-        self.cam=camera()
+        self.cam=front_camera() if front else camera()
         root.title('RUA-Bridge   /   SO-101   ·   抓取与改令')
         root.configure(bg=BG)
         text(root,'SO-101    /    抓取与改令                                         MuJoCo   ·   纯仿真',20,MINT,True).pack(anchor='w',padx=18,pady=14)
         left=frame(root,BG)
         left.pack(side='left',padx=16,pady=(0,16))
+        layout=frame(left,BG)
+        layout.pack(fill='x',pady=(0,6))
+        for label,angle in [('原布局',None),('正前方 · 垂直',0),('正前方 · 前倾 14°',.25)]:
+            button(layout,label,lambda a=angle:self.change(a)).pack(side='left',padx=(0,5))
+        button(layout,'查看历史照片',self.photo_view).pack(side='right')
+        self.caption=text(left,'',14,GOLD,True)
+        self.caption.pack(fill='x',pady=(0,6))
         self.img=text(left)
         self.img.pack()
         self.status=text(left,'',16,MINT,True)
@@ -51,7 +59,35 @@ class Studio:
         root.protocol('WM_DELETE_WINDOW',self.close)
         self.load('红 → 蓝   /   0.60 秒改令',('blue',.6))
 
+    def photo_view(self):
+        self.stop()
+        window=tk.Toplevel(self.root)
+        window.title('历史固定相机画面  /  未标定')
+        path=self.b.folder.parent/'field/mac-sessions/6ccde14b-7d78-4dc4-a73b-6d4157a074b6/fixed.jpg'
+        if not path.exists():
+            text(window,'本机未找到历史照片').pack()
+            return
+        with Image.open(path) as im:
+            im.thumbnail((960,540))
+            window.pic=ImageTk.PhotoImage(im)
+        tk.Label(window,image=window.pic).pack()
+
+    def change(self,angle):
+        self.stop()
+        new=Bench() if angle is None else Front(angle)
+        self.renderer.close()
+        self.b=new
+        self.d=new.reset()
+        self.renderer=mj.Renderer(new.m,400,600)
+        self.cam=camera() if angle is None else front_camera()
+        self.load(*self.current)
+
     def load(self,title,args):
+        self.current=(title,args)
+        caption='原布局  /  侧前方放盒'
+        if isinstance(self.b,Front):
+            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  参照历史照片，距离与角度未标定'
+        self.caption.config(text=caption)
         self.stop()
         r,self.frames=run(self.b,*args)
         self.slider.configure(to=len(self.frames)-1)
@@ -103,5 +139,6 @@ class Studio:
 
 if __name__=='__main__':
     root=tk.Tk()
-    Studio(root)
+    import sys
+    Studio(root,front="--front" in sys.argv)
     root.mainloop()
