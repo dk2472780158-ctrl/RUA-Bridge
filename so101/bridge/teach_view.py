@@ -11,7 +11,7 @@ def render(folder, samples, events):
                 raise ValueError(name)
     marks = [('开始', 0)] + [('夹爪变化', e['before']['t']) for e in events]
     if folder.name == '1797965495681873000':
-        marks.extend([('夹持搬运', 48.103), ('靠近盒口', 51.569), ('红块入盒', 53.905)])
+        marks.extend([('夹持搬运', 48.103), ('靠近盒口', 51.569), ('脱离前', 53.291), ('已脱离', 53.552), ('红块入盒', 53.905)])
     marks.append(('结束', samples[-1]['t']))
     data = json.dumps([samples, marks], ensure_ascii=False, allow_nan=False).replace('<', r'\u003c')
     (folder/'index.html').write_text(PAGE.replace('__DATA__', data), encoding='utf-8')

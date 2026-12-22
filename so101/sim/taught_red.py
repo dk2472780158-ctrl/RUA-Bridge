@@ -37,7 +37,7 @@ def point(m,d,q):
     return (g.xpos+g.xmat.reshape(3,3)@np.array([.016,.00085,-.094]))*1000
 
 
-def replay(b,path,close=.345,wide=.53,offset=(0,0),retreat=False):
+def replay(b,path,close=.345,wide=.53,offset=(0,0),retreat=False,release=.72):
     m,d=b.m,b.reset()
     fingers={i for i,g in enumerate(m.geom_dataid) if g>=0 and m.mesh(g).name in ('fixed_finger','moving_finger')}
     arm={i for i in range(m.ngeom) if m.body(m.geom_bodyid[i]).name not in
@@ -52,7 +52,7 @@ def replay(b,path,close=.345,wide=.53,offset=(0,0),retreat=False):
     d=b.reset()
     if retreat:
         end_xyz=point(m,d,path[-1])
-        back=pose(m,*(end_xyz[:2]*.001),.095,.72,tilt=.25)
+        back=pose(m,*(end_xyz[:2]*.001),.095,release,tilt=.25)
         d=b.reset()
     addr=m.jnt_qposadr[m.body('red_block').jntadr[0]]
     d.qpos[addr:addr+2]+=np.asarray(offset)*.001
@@ -61,8 +61,8 @@ def replay(b,path,close=.345,wide=.53,offset=(0,0),retreat=False):
     segments=[('approach',2.,np.r_[pre,wide]),('lower',1.,np.r_[q0,wide]),
               ('settle',.3,np.r_[q0,wide]),('close',.55,np.r_[q0,close])]
     segments.extend(('transfer',.18,np.r_[q,close]) for q in path[1:])
-    segments.extend([('pause',.35,np.r_[path[-1],close]),('release',.5,np.r_[path[-1],.72]),
-                     ('verify',1.,np.r_[path[-1],.72])])
+    segments.extend([('pause',.35,np.r_[path[-1],close]),('release',.5,np.r_[path[-1],release]),
+                     ('verify',1.,np.r_[path[-1],release])])
     if retreat:
         segments.insert(-1,('retreat',.9,back))
         segments[-1]=('verify',1.,back)
