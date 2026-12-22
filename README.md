@@ -6,9 +6,9 @@ RUA-Bridge 在 SO-101 上把这个问题拆成两层。Qwen3-VL-2B 根据抓取�
 
 [观看 Demo 1 · 有块安全放回 (2× · 22 秒)](demos/rua_bridge_demo1_red_to_blue_2x.mp4) · [Demo 1 原速 · 41 秒](demos/rua_bridge_demo1_red_to_blue_place_back.mp4) · [观看 Demo 2 · 空抓直接转向 `redirect` (2× · 19 秒)](demos/rua_bridge_demo2_empty_redirect_2x.mp4) · [Demo 1 日志](demos/real-rua-rua-switch-1797970132424974000.json) · [Demo 2 日志](demos/real-rua-rua-switch-1797971206182798000.json) · [实验结果](#results) · [训练目标](#rurl)
 
-| 改令时 · 红块仍在夹爪中 | 结束时 · 红块放回，蓝块入盒 |
+| Demo 1 · 有块改令 → 4090 判 `held / place_back` 安全退回再抓蓝（2.5×） | Demo 2 · 空抓改令 → 4090 判 `empty / redirect` 跳过回放直抓蓝（2.5×） |
 |:---:|:---:|
-| [![红块已夹起](demos/red-held.jpg)](demos/rua_bridge_demo1_red_to_blue_place_back.mp4) | [![蓝块进入白盒](demos/blue-placed.jpg)](demos/rua_bridge_demo1_red_to_blue_2x.mp4) |
+| ![Demo 1: held -> place_back](demos/rua_bridge_demo1_place_back.gif) | ![Demo 2: empty -> redirect](demos/rua_bridge_demo2_redirect.gif) |
 
 ## 真机演示与工程实现
 
