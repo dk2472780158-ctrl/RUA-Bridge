@@ -5,7 +5,7 @@ import mujoco as mj
 from switch_bench import Bench, valid
 from tray_check import inspect, opening, COLORS, HOLD
 
-def pose(m,x,y,z,grip=.6,tilt=0):
+def pose(m,x,y,z,grip=.6,tilt=0,roll=0):
     # The grasp centre is offset towards the moving finger in the wrist frame.
     offset=m.geom("red").size[0]-.004
     w=mj.MjData(m)
@@ -19,7 +19,7 @@ def pose(m,x,y,z,grip=.6,tilt=0):
         p=f.xpos+R@np.array([offset,.00085,-.094])
         J=np.empty((3,m.nv))
         mj.mj_jac(m,w,J,None,p,f.id)
-        err=np.r_[np.array([x,y,z])-p,np.pi/2-tilt-sum(q[1:4]),q[0]+.0487-q[4]]
+        err=np.r_[np.array([x,y,z])-p,np.pi/2-tilt-sum(q[1:4]),q[0]+.0487+roll-q[4]]
         if np.linalg.norm(err)<1e-7: break
         q[:5]+=np.linalg.solve(np.vstack([J[:,:5],[0,1,1,1,0],[-1,0,0,0,1]]),err)
     else:
@@ -164,6 +164,8 @@ def rollout(b,target,when=None,mode='E',close=None,offset_mm=(0,0),*,interrupt=N
         start=ref.copy()
         if interrupt is not None and idx==7:
             plan.extend(interrupt.decide(b,goal,close))
+        elif interrupt is not None and name=='复查':
+            plan.extend(interrupt.resume(b,goal,close))
     result=dict(offset_mm=offset_mm,target=target,mode=mode if when is not None else 'direct',switch_s=when,
                 close=close,duration_s=round(d.time,3),dual_lift_s=round(best*dt,3),
                 held_peak_mm=round(peak*1000,2),stable_s=round(ticks*dt,3),

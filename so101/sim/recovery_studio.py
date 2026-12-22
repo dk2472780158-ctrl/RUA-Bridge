@@ -7,6 +7,9 @@ from recovery import Interrupt,Front,TOPS,mj,front_camera,run,np
 from workshop import BG,CARD,MINT,GOLD,DIM,text,frame,button
 
 class Compare:
+    heading='抬升后改令'
+    options=[('红块',['抓住','抓空']),('改抓',['蓝块','绿块']),('左侧策略',['直接切换','总是放回','只看夹爪','只看图像']),('观测',['正常','夹爪偏低','图像冻结'])]
+    note='判分要求新目标稳定入盒，红块未从高处掉落，最终回到起点 15 mm 内并静止。图像冻结只影响策略输入，回放仍显示仿真真值。'
     def __init__(self,root):
         self.root=root
         self.b=Front(tops=TOPS)
@@ -14,15 +17,15 @@ class Compare:
         self.renderer=mj.Renderer(self.b.m,400,600)
         self.cam=front_camera()
         self.job=None
-        root.title('RUA-Bridge   /   抬升后改令   ·   纯仿真')
+        root.title('RUA-Bridge   /   '+self.heading+'   ·   纯仿真')
         root.config(bg=BG)
         main=frame(root,BG,padx=16,pady=12)
         main.pack()
-        text(main,'SO-101    /    抬升后改令                                      两侧共用改令前轨迹',20,MINT,True).pack(fill='x')
+        text(main,'SO-101    /    '+self.heading+'                                MuJoCo   ·   纯仿真',20,MINT,True).pack(fill='x')
         self.opts=[]
         bar=frame(main,BG)
         bar.pack(fill='x',pady=10)
-        for title,values in [('红块',['抓住','抓空']),('改抓',['蓝块','绿块']),('左侧策略',['直接切换','总是放回','只看夹爪','只看图像']),('观测',['正常','夹爪偏低','图像冻结'])]:
+        for title,values in self.options:
             text(bar,title,14,DIM).pack(side='left',padx=4)
             box=ttk.Combobox(bar,values=values,state='readonly',width=9)
             box.current(0)
@@ -47,7 +50,7 @@ class Compare:
             button(controls,title,fn).pack(side='left',padx=(0,6))
         self.status=text(controls,'',15,MINT,True)
         self.status.pack(side='right')
-        text(main,'判分要求新目标稳定入盒，红块未从高处掉落，最终回到起点 15 mm 内并静止。图像冻结只影响策略输入，回放仍显示仿真真值。',13,DIM).pack(fill='x',pady=7)
+        text(main,self.note,13,DIM).pack(fill='x',pady=7)
         root.protocol('WM_DELETE_WINDOW',self.close)
         self.load()
 
@@ -79,6 +82,12 @@ class Compare:
             self.renderer.update_scene(self.d,camera=self.cam)
             image.photo=ImageTk.PhotoImage(Image.fromarray(self.renderer.render()).resize((480,320)))
             image.config(image=image.photo)
+            if 'reobserved' in r:
+                action={'place_back':'放回','redirect':'改抓','regrasp':'重新夹取'}[r['decision']]
+                feedback='复查' if r['reobserved'] else '沿用'
+                caption.config(text=('已结束' if self.i>=len(f)-1 else name)+('   ·   等待改令' if self.i<self.at else
+                    f"   ·   {feedback} → {action}   ·   {r['jaw_rad']:.3f} rad / Δx {r['x_shift_px']} px"))
+                continue
             decision='先放回' if r['decision']=='place_back' else '立即改抓'
             caption.config(text=('已结束' if self.i>=len(f)-1 else name)+('   ·   等待改令' if self.i<self.at else
                 f"   ·   {decision}   ·   改令时 {r['jaw_rad']:.3f} rad / {r['red_rise_px']} px"))
