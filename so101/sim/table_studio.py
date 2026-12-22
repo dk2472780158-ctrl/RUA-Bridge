@@ -29,7 +29,7 @@ class Table:
         right.pack(side='left',fill='y',padx=10,pady=10)
         text(right,'现场尺寸   /   毫米',17,MINT,True).pack(anchor='w')
         self.fields={}
-        for name,label in [('edge','方块边长'),('long','白盒外沿长'),('short','白盒外沿宽'),('check','蓝绿中心距')]:
+        for name,label in [('edge','方块边长'),('long','白盒外沿长'),('short','白盒外沿宽'),('height','白盒高度'),('check','蓝绿中心距')]:
             row=frame(right)
             row.pack(fill='x',pady=3)
             text(row,label,width=12).pack(side='left')
@@ -45,8 +45,9 @@ class Table:
         self.note=text(right,'未标定基座，禁止用于控制。',13,DIM)
         self.note.pack(anchor='w')
         dims=json.loads(Path(__file__).with_name('tray_dimensions.json').read_text())
-        for name,key in [('long','length'),('short','width')]:
+        for name,key in [('long','length'),('short','width'),('height','height')]:
             self.fields[name].set(str(dims['reported'][key]*10))
+        self.fields['edge'].set(str(dims['approx_cube_edge_mm']))
         self.refresh()
 
     def reset(self):

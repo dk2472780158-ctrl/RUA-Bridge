@@ -3,16 +3,23 @@ import hashlib, json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from switch_bench import Bench, WORK, mj
+from table_fit import fit,CORNERS
 
 XY_MM={'blue_block':(220,-130),'red_block':(190,0),'green_block':(160,120),'white_tray':(330,0)}
 
 TRAY=json.loads(Path(__file__).with_name('tray_dimensions.json').read_text())
+# Anchor and orientation remain assumptions. Fit only the relative cube positions.
+cx,cy=XY_MM['red_block']
+for key,(u,v) in zip(('red_block','blue_block','green_block'),fit(CORNERS)['red_blue_green']):
+    edge=TRAY['approx_cube_edge_mm']
+    XY_MM[key]=(round(cx-u*edge,2),round(cy+v*edge,2))
+
 def resize_tray(tree):
     # Dimensions are outer extents. The mesh approximates a straight-sided tray.
     x=TRAY['reported']['width']/200
     y=TRAY['reported']['length']/200
     w=TRAY['assumed_wall_mm']/2000
-    h=TRAY['assumed_height_mm']/2000
+    h=TRAY['reported']['height']/200
     z=TRAY['assumed_floor_mm']/2000
     if not (min(x,y)>2*w>0 and h>z>0):
         raise ValueError('白盒尺寸无效')
@@ -31,7 +38,9 @@ class Front(Bench):
         tree=ET.parse(folder/'场景-05.xml')
         for key,(x,y) in XY_MM.items():
             node=tree.find(f".//body[@name='{key}']")
-            height=0 if key=='white_tray' else .015
+            height=0 if key=='white_tray' else TRAY['approx_cube_edge_mm']/2000
+            if height:
+                node.find('geom').set('size',' '.join([str(height)]*3))
             node.set('pos',f'{x/1000} {y/1000} {height}')
         resize_tray(tree)
         xml=ET.tostring(tree.getroot(),encoding='unicode')
@@ -42,7 +51,7 @@ class Front(Bench):
         self.q={}  # Old hover targets are invalid for this layout.
         self.tilt=tilt
         self.drop=d.geom('floor').xpos[:2].copy()
-        self.drop[0]-=.010
+        self.drop[0]-=.003
 
 def front_camera():
     cam=mj.MjvCamera()
@@ -68,4 +77,4 @@ if __name__=='__main__':
             rows.append(r)
         print(round(math.degrees(tilt),1),sum(r['success'] for r in rows[-9:]),'of 9')
     report=dict(calibrated=False,tray=TRAY,xy_mm=XY_MM,scene=b.digest,mujoco=mj.__version__,dt=b.dt,rows=rows)
-    (b.folder.parent/'M2-05-tray.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    (b.folder.parent/'M2-05-cubes.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')

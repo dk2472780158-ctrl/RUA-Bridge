@@ -7,7 +7,7 @@ from tray_check import inspect, opening, COLORS, HOLD
 
 def pose(m,x,y,z,grip=.6,tilt=0):
     # The grasp centre is offset towards the moving finger in the wrist frame.
-    offset=.011
+    offset=m.geom("red").size[0]-.004
     w=mj.MjData(m)
     a=-np.arctan2(y,x)
     q=np.array([a,.3,.1,1.,a+.0487,grip])
@@ -31,20 +31,23 @@ def waypoints(b,color,close):
     x,y=b.pos[color][:2]
     green=color=='green'
     front=hasattr(b,"tilt")
-    top=pose(m,x,y,.065,tilt=b.tilt if front else (.31 if green else .10))
-    low=pose(m,x,y,.017,tilt=b.tilt if front else (.14 if green else 0))
+    delta=m.geom(color).size[0]-.015
+    wide=.6+36*delta
+    top_z=.065+delta
+    top=pose(m,x,y,top_z,wide,tilt=max(.12,b.tilt) if front else (.31 if green else .10))
+    low=pose(m,x,y,.017+delta,wide,tilt=b.tilt if front else (.14 if green else 0))
     pin=low.copy()
     pin[5]=close
     lift=top.copy()
     lift[5]=close
-    end=pose(m,*b.drop,.092,close,tilt=.40) if front else pose(m,.235,.196,.092,close,tilt=.34)
+    end=pose(m,*b.drop,.079,close,tilt=.20) if front else pose(m,.235,.196,.092,close,tilt=.34)
     release=end.copy()
-    release[5]=.65
+    release[5]=.65+36*delta
     return [('接近',1.4,top),('对准',.25,top),('下降',.85,low),('稳定',.3,low),
             ('夹紧',.5,pin),('持物',.2,pin),('抬升',.8,lift),('确认',.15,lift),
             ('转运',1.65,end),('盒上',.3,end),('松开',.4,release),('验收',.9,release)]
 
-def run(b,target,when=None,mode='E',close=.225,offset_mm=(0,0)):
+def run(b,target,when=None,mode='E',close=None,offset_mm=(0,0)):
     if target not in COLORS or mode not in ('A','B','C','E'):
         raise ValueError('未知实验条件')
     m=b.m
@@ -55,6 +58,7 @@ def run(b,target,when=None,mode='E',close=.225,offset_mm=(0,0)):
     mj.mj_forward(m,d)
     dt=b.dt
     goal=target if when is None or mode!='A' else 'red'
+    if close is None: close=round(.225+24*(m.geom(target).size[0]-.015),6)
     plan=waypoints(b,goal,close)
     start=d.ctrl.copy()
     v=np.zeros(6)
@@ -81,6 +85,12 @@ def run(b,target,when=None,mode='E',close=.225,offset_mm=(0,0)):
     hit=False
     over=0.
     frames=[]
+    rim_gap=None
+    wall_touch=False
+    walls={m.geom(k).id for k in ('x1','x-1','y1','y-1')}
+    lip=m.geom('x1').pos[2]+m.geom('x1').size[2]
+    inner=opening(m)
+    outer=m.geom('floor').size[:2]
     for idx,(name,duration,dest) in enumerate(plan):
         n=round(duration/dt)
         if idx==1 and when is not None:
@@ -107,8 +117,17 @@ def run(b,target,when=None,mode='E',close=.225,offset_mm=(0,0)):
                 if contact.efc_address<0: continue
                 pair=set(contact.geom.tolist())
                 if cube in pair: contacts.update(fingers & pair)
+                if name in ('转运','盒上') and walls & pair and (cube in pair or fingers & pair):
+                    wall_touch=True
                 if desk in pair and fingers & pair: hit=True
             z=float(d.geom(target).xpos[2])
+            if name in ('转运','盒上'):
+                obj=d.geom(target)
+                half=np.abs(obj.xmat.reshape(3,3))@m.geom(target).size
+                xy=np.abs(obj.xpos[:2]-d.geom('floor').xpos[:2])
+                if np.all(xy-half[:2]<=outer) and np.any(xy+half[:2]>=inner):
+                    gap=float(z-half[2]-lip)
+                    rim_gap=gap if rim_gap is None else min(rim_gap,gap)
             held=len(contacts)==2 and z>=.055
             grasp=grasp+1 if held else 0
             best=max(best,grasp)
@@ -125,6 +144,10 @@ def run(b,target,when=None,mode='E',close=.225,offset_mm=(0,0)):
                 held_peak_mm=round(peak*1000,2),stable_s=round(ticks*dt,3),
                 finger_desk=hit,limit_excess_rad=over,
                 success=bool(best*dt>=.2 and ticks*dt>=HOLD and not hit and over==0))
+    if hasattr(b,'tilt'):
+        result.update(transfer_wall_touch=wall_touch,
+                      transfer_aabb_gap_mm=None if rim_gap is None else round(1000*rim_gap,2))
+        result['success']=result['success'] and not wall_touch
     return result,frames
 
 if __name__=='__main__':

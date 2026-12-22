@@ -1,0 +1,488 @@
+{
+  "calibrated": false,
+  "tray": {
+    "reported": {
+      "length": 17,
+      "width": 9,
+      "height": 4
+    },
+    "assumed_unit": "cm",
+    "assumed_reference": "outer rim",
+    "assumed_long_axis": "Y",
+    "assumed_wall_mm": 6,
+    "approx_cube_edge_mm": 40,
+    "assumed_floor_mm": 6
+  },
+  "xy_mm": {
+    "blue_block": [
+      216.94,
+      -175.57
+    ],
+    "red_block": [
+      190.0,
+      0.0
+    ],
+    "green_block": [
+      181.16,
+      142.46
+    ],
+    "white_tray": [
+      330,
+      0
+    ]
+  },
+  "scene": "65bee90e42ca30da02487e6b9b1666937e5476923ea227cc7cf2a455df7500df",
+  "mujoco": "4.2.0",
+  "dt": 0.005,
+  "rows": [
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.53,
+      "held_peak_mm": 89.84,
+      "stable_s": 0.855,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 13.56,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.51,
+      "held_peak_mm": 73.37,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 4.44,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.515,
+      "held_peak_mm": 76.94,
+      "stable_s": 0.855,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.62,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "E",
+      "switch_s": 0.3,
+      "close": 0.345,
+      "duration_s": 8.0,
+      "dual_lift_s": 2.51,
+      "held_peak_mm": 73.37,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 4.44,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "E",
+      "switch_s": 0.6,
+      "close": 0.345,
+      "duration_s": 8.3,
+      "dual_lift_s": 2.51,
+      "held_peak_mm": 73.37,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 4.44,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "E",
+      "switch_s": 1.2,
+      "close": 0.345,
+      "duration_s": 8.9,
+      "dual_lift_s": 2.51,
+      "held_peak_mm": 73.37,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 4.44,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "E",
+      "switch_s": 0.3,
+      "close": 0.345,
+      "duration_s": 8.0,
+      "dual_lift_s": 2.515,
+      "held_peak_mm": 76.94,
+      "stable_s": 0.855,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.62,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "E",
+      "switch_s": 0.6,
+      "close": 0.345,
+      "duration_s": 8.3,
+      "dual_lift_s": 2.515,
+      "held_peak_mm": 76.94,
+      "stable_s": 0.855,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.62,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "E",
+      "switch_s": 1.2,
+      "close": 0.345,
+      "duration_s": 8.9,
+      "dual_lift_s": 2.515,
+      "held_peak_mm": 76.94,
+      "stable_s": 0.855,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.62,
+      "tilt_rad": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "red",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.53,
+      "held_peak_mm": 96.07,
+      "stable_s": 0.84,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 15.78,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.535,
+      "held_peak_mm": 74.16,
+      "stable_s": 0.83,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 5.87,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.54,
+      "held_peak_mm": 81.03,
+      "stable_s": 0.865,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.2,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "E",
+      "switch_s": 0.3,
+      "close": 0.345,
+      "duration_s": 8.0,
+      "dual_lift_s": 2.535,
+      "held_peak_mm": 74.16,
+      "stable_s": 0.83,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 5.87,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "E",
+      "switch_s": 0.6,
+      "close": 0.345,
+      "duration_s": 8.3,
+      "dual_lift_s": 2.535,
+      "held_peak_mm": 74.16,
+      "stable_s": 0.83,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 5.87,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "E",
+      "switch_s": 1.2,
+      "close": 0.345,
+      "duration_s": 8.9,
+      "dual_lift_s": 2.535,
+      "held_peak_mm": 74.16,
+      "stable_s": 0.83,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 5.87,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "E",
+      "switch_s": 0.3,
+      "close": 0.345,
+      "duration_s": 8.0,
+      "dual_lift_s": 2.54,
+      "held_peak_mm": 81.03,
+      "stable_s": 0.865,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.2,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "E",
+      "switch_s": 0.6,
+      "close": 0.345,
+      "duration_s": 8.3,
+      "dual_lift_s": 2.54,
+      "held_peak_mm": 81.03,
+      "stable_s": 0.865,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.2,
+      "tilt_rad": 0.25
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "E",
+      "switch_s": 1.2,
+      "close": 0.345,
+      "duration_s": 8.9,
+      "dual_lift_s": 2.54,
+      "held_peak_mm": 81.03,
+      "stable_s": 0.865,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.2,
+      "tilt_rad": 0.25
+    },
+    {
+      "target": "red",
+      "switch_s": null,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "blue",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.525,
+      "held_peak_mm": 74.93,
+      "stable_s": 0.77,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 5.07,
+      "tilt_rad": 0.45
+    },
+    {
+      "offset_mm": [
+        0,
+        0
+      ],
+      "target": "green",
+      "mode": "direct",
+      "switch_s": null,
+      "close": 0.345,
+      "duration_s": 7.7,
+      "dual_lift_s": 2.535,
+      "held_peak_mm": 86.0,
+      "stable_s": 0.78,
+      "finger_desk": false,
+      "limit_excess_rad": 0.0,
+      "success": true,
+      "transfer_wall_touch": false,
+      "transfer_aabb_gap_mm": 9.57,
+      "tilt_rad": 0.45
+    },
+    {
+      "target": "blue",
+      "switch_s": 0.3,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    },
+    {
+      "target": "blue",
+      "switch_s": 0.6,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    },
+    {
+      "target": "blue",
+      "switch_s": 1.2,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    },
+    {
+      "target": "green",
+      "switch_s": 0.3,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    },
+    {
+      "target": "green",
+      "switch_s": 0.6,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    },
+    {
+      "target": "green",
+      "switch_s": 1.2,
+      "success": false,
+      "blocked": "仿真控制量超出范围",
+      "tilt_rad": 0.45
+    }
+  ]
+}

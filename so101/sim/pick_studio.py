@@ -47,7 +47,7 @@ class Studio:
         right.pack(side='left',fill='both',expand=True,padx=(0,16),pady=(0,16))
         text(right,'选择任务',18,MINT,True).pack(fill='x')
         self.job=None
-        for title,args in [('红 → 蓝   /   0.60 秒改令',('blue',.6)),('红 → 绿   /   0.60 秒改令',('green',.6)),('对照   /   忽略改抓蓝块的指令',('blue',.6,'A')),('误差   /   绿块沿 X 偏移 −3 mm',('green',.6,'E',.225,(-3,0)))]:
+        for title,args in [('红 → 蓝   /   0.60 秒改令',('blue',.6)),('红 → 绿   /   0.60 秒改令',('green',.6)),('对照   /   忽略改抓蓝块的指令',('blue',.6,'A')),('误差   /   绿块沿 X 偏移 −3 mm',('green',.6,'E',None,(-3,0)))]:
             button(right,title,lambda t=title,a=args:self.load(t,a)).pack(fill='x',pady=3)
         row=frame(right)
         row.pack(fill='x',pady=5)
@@ -86,7 +86,7 @@ class Studio:
         self.current=(title,args)
         caption='原布局  /  侧前方放盒'
         if isinstance(self.b,Front):
-            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  白盒外沿暂按 170 × 90 mm，位置未标定'
+            caption='正前方放盒  /  '+('前倾 14.3°' if self.b.tilt else '垂直')+'  ·  盒 170 × 90 × 40 mm，块约 40 mm，位置粗估'
         self.caption.config(text=caption)
         self.stop()
         r,self.frames=run(self.b,*args)
