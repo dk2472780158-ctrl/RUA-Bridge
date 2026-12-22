@@ -1,6 +1,7 @@
 """One supervised wrist roll on this specific bench. No other axis writes or EEPROM writes."""
 import json
 import time
+from roll_progress import RollProgress
 import sys
 from joints import FIELD, connect, sample
 from servo_config import registers
@@ -84,8 +85,7 @@ def run():
                 raise RuntimeError('Active parameters changed')
             write(p,42,word(goal))
             begin=time.monotonic()
-            last=begin
-            best=start
+            progress=RollProgress(start,goal)
             while True:
                 q=sample(p)['raw_ticks']
                 now=time.monotonic()
@@ -93,13 +93,10 @@ def run():
                 if (not start-4<=q[4]<=goal+3 or
                     any(abs(x-y)>5 for x,y in zip(q[:4]+q[5:],base[:4]+base[5:]))):
                     raise RuntimeError('Unexpected displacement')
-                if q[4]>=goal-2:
+                result=progress.update(now-begin,q[4])
+                if result:
+                    log(stop_reason=result,remaining_ticks=goal-q[4])
                     break
-                if q[4]>best+1:
-                    best=q[4]
-                    last=now
-                if now-last>.25 or now-begin>1.8:
-                    raise RuntimeError('Motion stopped early')
                 time.sleep(.015)
         finally:
             disable(p)
