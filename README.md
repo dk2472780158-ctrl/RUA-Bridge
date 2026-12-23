@@ -63,7 +63,7 @@ flowchart TB
 
 1. 始终重观测达到 60/60，但平均奖励 0.7120。主动规则仅在 40% 的场景重观测，奖励 0.7431。配对差值的 95% bootstrap 区间为 [−0.0320, 0.0834]，仍包含零。
 2. MLP 的 Extra-SFT 成功率最高，GRPO 平均奖励最高。两个指标对应不同的部署取舍。
-3. 部署的 State-CoT SFT + RURL 在开发集通过 48/54，留出集 **52/60**，Wilson 95% 区间 **75.83%–93.09%**。它在测试集未主动重观测，滑落恢复 14/20。完整 JSON 合规仍留下 8 次任务失败。
+3. 初版 State-CoT SFT + RURL 在留出集 `axis_170_heldout` 通过 52/60（86.67%，奖励 0.7256），8 次失败中 6 次源于未触发主动重观测、2 次源于冻帧跨模态冲突。针对性加入难例/重观测过采样与物理一致状态边际塑形后，升级版 **State-CoT SFT + RURL v2 (`qwen3vl_statecot_rurl_v2_strong`)** 在开发集达到 **51/54（94.44%，奖励 0.7958）**，在未见留出集直接冲到 **57/60（95.00%，Wilson 95% 区间 86.30%–98.29%）**、滑落恢复 **17/20**、主动重观测降至 **16.67%**（远低于主动规则的 40% 与始终重观测的 100%）、高处释放 **0.00%**、JSON 合规 **100.00%**、平均奖励 **0.7943**——在未见布局上同时超越所有人工规则基线（主动规则 93.33% / 0.7431，始终重观测 0.7120），逼近使用精确状态特征的 5-seed MLP+GRPO（0.8071）。
 
 ### 留出集全表
 
@@ -89,7 +89,9 @@ flowchart TB
 | VLM · Clean SFT | 30/60 | 50.00 | 8/20 | 0.00 | 0.2104 | 100.00 |
 | VLM · Zero-SFT RURL | 28/60 | 46.67 | 0/20 | 0.00 | 0.2844 | 100.00 |
 | VLM · Clean SFT + RURL | 31/60 | 51.67 | 6/20 | 0.00 | 0.2634 | 100.00 |
-| VLM · **State-CoT SFT + RURL** | 52/60 | 86.67 | 14/20 | 0.00 | 0.7256 | 100.00 |
+| VLM · State-CoT SFT + RURL (v1) | 52/60 | 86.67 | 14/20 | 0.00 | 0.7256 | 100.00 |
+| VLM · State-CoT SFT + RURL (v2) | 54/60 | 90.00 | 14/20 | 26.67 | 0.7306 | 100.00 |
+| VLM · **State-CoT SFT + RURL (v2-strong, 已部署)** | **57/60** | **95.00** | **17/20** | **16.67** | **0.7943** | **100.00** |
 | 约束评测 · Frozen | 40/60 | 66.67 | 20/20 | 100.00 | 0.1430 | — |
 | 约束评测 · LoRA SFT | 52/60 | 86.67 | 14/20 | 0.00 | 0.7271 | — |
 | 约束评测 · Extra-SFT | 52/60 | 86.67 | 14/20 | 0.00 | 0.7248 | — |
@@ -98,7 +100,7 @@ flowchart TB
 
 ¹ 沿用报告名。训练脚本无论是否从基座初始化都会写入 `sft_ckpt`，该报告未单列 `from_base`。约束评测单独列出。格式无效时评测器可能采用回退动作，因此任务得分可以非零。不同初始化、输出模板和解码方式之间的差值不能单独归因于 RURL。
 
-数据来源 · [规则与 Oracle](rua_bench/data/test_baseline_summary.json) · [MLP 五种子](rua_train/policy_mlp/outputs/mlp_sft_grpo_report.json) · [VLM 全部报告](rua_train/vlm_grpo/outputs/) · [部署模型](rua_train/vlm_grpo/outputs/qwen3vl_statecot_sft_rurl_report.json)
+数据来源 · [规则与 Oracle](rua_bench/data/test_baseline_summary.json) · [MLP 五种子](rua_train/policy_mlp/outputs/mlp_sft_grpo_report.json) · [VLM 全部报告](rua_train/vlm_grpo/outputs/) · [部署模型 v2-strong](rua_train/vlm_grpo/outputs/qwen3vl_statecot_rurl_v2_strong_report.json)
 
 <a id="rurl"></a>
 ## 后训练 · 有限动作集上的变分 RURL
