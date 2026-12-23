@@ -46,7 +46,7 @@ def main():
     ap.add_argument(
         "--adapter-dir",
         type=Path,
-        default=Path("rua_train/vlm_grpo/outputs_clean/qwen3vl_statecot_sft_rurl"),
+        default=Path("rua_train/vlm_grpo/outputs_clean/qwen3vl_statecot_rurl_v2_strong"),
     )
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=18901)
